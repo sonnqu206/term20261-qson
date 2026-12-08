@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Terms Master Study – ICT &amp; Cơ khí</title>
-<meta name="description" content="Học thuật ngữ tiếng Anh chuyên ngành ICT và Cơ khí: flashcards, typing quiz, custom quiz.">
+<title>Master Study – ICT, Cơ khí &amp; Ngữ âm</title>
+<meta name="description" content="Ôn tập thuật ngữ ICT, Cơ khí và trắc nghiệm Ngữ âm – Âm vị học: flashcards, typing quiz, kiểm tra theo chủ đề.">
 <script>
 try{var t=localStorage.getItem('tms.theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}
 </script>
@@ -28,6 +28,7 @@ try{var t=localStorage.getItem('tms.theme');if(!t)t=matchMedia('(prefers-color-s
   --grid:rgba(16,24,40,.045);
 }
 [data-subject="ict"]{--accent:#4338ca;--accent-2:#0ea5e9;--accent-soft:#eef0ff;--accent-ink:#312e81;}
+[data-subject="phon"]{--accent:#0f766e;--accent-2:#10b981;--accent-soft:#e6f6f2;--accent-ink:#134e4a;}
 [data-subject="mech"]{--accent:#c2410c;--accent-2:#f59e0b;--accent-soft:#fff1e6;--accent-ink:#7c2d12;}
 [data-theme="dark"]{
   --bg:#0a0e16; --surface:#111826; --surface-2:#161e2f; --ink:#eef2f9; --ink-2:#c5cddc; --muted:#8e99ae;
@@ -41,6 +42,7 @@ try{var t=localStorage.getItem('tms.theme');if(!t)t=matchMedia('(prefers-color-s
   --grid:rgba(255,255,255,.035);
 }
 [data-theme="dark"] [data-subject="ict"],[data-theme="dark"][data-subject="ict"]{--accent:#8b93ff;--accent-2:#38bdf8;--accent-soft:#1b1f40;--accent-ink:#c7caff;--on-accent:#0a0e16;}
+[data-theme="dark"] [data-subject="phon"],[data-theme="dark"][data-subject="phon"]{--accent:#2dd4bf;--accent-2:#34d399;--accent-soft:#0f2b29;--accent-ink:#99f6e4;--on-accent:#0a0e16;}
 [data-theme="dark"] [data-subject="mech"],[data-theme="dark"][data-subject="mech"]{--accent:#fb923c;--accent-2:#fbbf24;--accent-soft:#2e1d12;--accent-ink:#fdc9a0;--on-accent:#0a0e16;}
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -95,9 +97,9 @@ input,select,textarea{font-family:inherit;color:inherit}
 
 /* ── Layout ── */
 main{flex:1;width:100%;padding:0 clamp(16px,4vw,32px) 56px}
-.wrap{max-width:1040px;margin:0 auto}
+.wrap{max-width:1120px;margin:0 auto}
 .narrow{max-width:780px;margin:0 auto}
-.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:18px 0 4px;font-size:.84rem;color:var(--muted);font-weight:550;max-width:1040px;margin:0 auto}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:18px 0 4px;font-size:.84rem;color:var(--muted);font-weight:550;max-width:1120px;margin:0 auto}
 .crumbs button{background:none;border:0;color:var(--muted);font-weight:550;font-size:inherit;padding:2px 4px;border-radius:6px}
 .crumbs button:hover{color:var(--accent);background:var(--accent-soft)}
 .crumbs .sep{opacity:.5}
@@ -112,7 +114,7 @@ main{flex:1;width:100%;padding:0 clamp(16px,4vw,32px) 56px}
 .hero h1{margin:20px auto 14px;font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.1;font-weight:800;letter-spacing:-.035em;max-width:22ch;text-wrap:balance}
 .hero h1 em{font-style:normal;background:linear-gradient(100deg,#4338ca,#0ea5e9 45%,#f59e0b 55%,#c2410c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{max-width:54ch;margin:0 auto;color:var(--muted);font-size:1.06rem}
-.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:10px}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
 .subject{position:relative;overflow:hidden;text-align:left;padding:30px;border-radius:24px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:18px;min-height:340px;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
 .subject::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--accent-soft),transparent 55%);opacity:.9;pointer-events:none}
 .subject:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
@@ -122,7 +124,7 @@ main{flex:1;width:100%;padding:0 clamp(16px,4vw,32px) 56px}
 .s-badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 12px 24px -10px var(--accent)}
 [data-theme="dark"] .s-badge{color:#0a0e16}
 .s-badge svg{width:28px;height:28px}
-.subject h2{font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.subject h2{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .subject .full{color:var(--muted);font-weight:550;font-size:.95rem;margin-top:2px}
 .subject .blurb{color:var(--ink-2);font-size:.97rem;max-width:36ch}
 .s-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
@@ -283,6 +285,52 @@ main{flex:1;width:100%;padding:0 clamp(16px,4vw,32px) 56px}
 .r-item small{display:block;font-size:.72rem;color:var(--muted);margin-top:6px;font-weight:550}
 .end-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 
+
+/* ── MCQ (trắc nghiệm) ── */
+.md code{font-family:'Noto Sans','Segoe UI','Lucida Sans Unicode','DejaVu Sans',system-ui,sans-serif;font-size:.94em;font-weight:600;background:var(--accent-soft);color:var(--accent-ink);padding:1px 7px;border-radius:7px;white-space:pre-wrap;word-break:break-word}
+.md b{font-weight:750}
+.sgroup{display:flex;gap:8px;flex-wrap:wrap}
+.mq-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.topic-badge{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);padding:6px 12px;border-radius:99px}
+.mq-q{font-size:clamp(1.1rem,2.5vw,1.32rem);font-weight:650;line-height:1.6;letter-spacing:-.01em;margin-bottom:22px;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:1rem;font-weight:550;line-height:1.55;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft);transform:translateX(4px)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt .ltr{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:.84rem;background:var(--surface-2);border:1px solid var(--line-2);color:var(--muted);transition:all .18s}
+.opt:hover:not(:disabled) .ltr{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.opt .tx{flex:1;padding-top:3px;white-space:pre-line}
+.opt .mark{flex:none;width:22px;height:22px;margin-top:4px}
+.opt .mark svg{width:22px;height:22px}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .ltr{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.right .mark{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .ltr{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.wrong .mark{color:var(--bad)}
+.opt.dim{opacity:.6}
+#mq-result .result{margin-top:20px}
+#mq-result .btn{margin-top:14px}
+.navpanel{margin-top:18px;padding:16px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.navpanel h4{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.72rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.legend{display:flex;gap:12px;font-size:.7rem;letter-spacing:.04em;text-transform:none;font-weight:650}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line-2);background:var(--surface-2)}
+.legend i.ok{background:var(--ok-bg);border-color:var(--ok)}.legend i.bad{background:var(--bad-bg);border-color:var(--bad)}
+.navgrid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;max-height:190px;overflow-y:auto;padding:3px}
+.nb{height:34px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);font-size:.78rem;font-weight:700;color:var(--muted);transition:transform .15s,border-color .15s}
+.nb:hover{transform:translateY(-2px);border-color:var(--accent)}
+.nb.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.nb.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.nb.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--accent-ink)}
+.numfield{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:650;color:var(--ink-2)}
+.numfield input{width:92px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--surface);font-size:.95rem;font-weight:700;text-align:center;outline:none;transition:border-color .2s,box-shadow .2s}
+.numfield input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+.review-list.q{grid-template-columns:1fr}
+.r-item.q b{font-size:.92rem;font-weight:650;line-height:1.5;letter-spacing:0}
+.r-item.q span{color:var(--ok);font-size:.86rem;font-weight:650;margin-top:6px}
+.r-item.q small{margin-top:6px}
+#v-mq{scroll-margin-top:90px}
+
 /* ── Toast ── */
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:120;background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:99px;font-size:.88rem;font-weight:650;box-shadow:var(--shadow-lg);transition:all .3s;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
@@ -290,8 +338,10 @@ main{flex:1;width:100%;padding:0 clamp(16px,4vw,32px) 56px}
 footer{padding:26px 20px;text-align:center;color:var(--muted);font-size:.82rem;font-weight:550;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent)}
 footer b{color:var(--ink-2);font-weight:700}
 
+@media (max-width:1000px){.subjects{grid-template-columns:1fr}.subject{min-height:0}}
 @media (max-width:760px){
   .subjects,.mode-grid{grid-template-columns:1fr}
+  .opt{padding:12px 13px}
   .mode.full{grid-column:auto}
   .subject{min-height:0;padding:24px}
   .unit-grid{grid-template-columns:1fr}
@@ -312,7 +362,7 @@ footer b{color:var(--ink-2);font-weight:700}
 <header class="topbar">
   <button class="brand" data-act="goSubjects" aria-label="Về trang chọn môn">
     <span class="logo" data-ico="stack"></span>
-    <span><b>Terms Master Study</b><small>Technical English Glossary</small></span>
+    <span><b>Master Study</b><small>ICT · Cơ khí · Ngữ âm</small></span>
   </button>
   <div class="top-actions">
     <button class="btn btn-ghost btn-sm" id="btn-switch" data-act="goSubjects" hidden><span data-ico="swap"></span><span>Đổi môn</span></button>
@@ -329,7 +379,7 @@ footer b{color:var(--ink-2);font-weight:700}
   <div class="hero">
     <span class="eyebrow"><i></i> Terms 2026.1</span>
     <h1>Chọn môn học để <em>bắt đầu</em></h1>
-    <p>Hệ thống thuật ngữ tiếng Anh chuyên ngành với flashcards, typing quiz và bài kiểm tra tổng hợp.</p>
+    <p>Ôn tập thuật ngữ chuyên ngành bằng flashcards, typing quiz và luyện trắc nghiệm Ngữ âm – Âm vị học theo từng chủ đề.</p>
   </div>
   <div class="subjects" id="subject-cards"></div>
 </section>
@@ -418,6 +468,58 @@ footer b{color:var(--ink-2);font-weight:700}
   </div>
 </section>
 
+<!-- ═════════ MCQ QUESTION ═════════ -->
+<section id="v-mq" class="view narrow" hidden>
+  <div class="view-head"><div class="kicker" id="mq-kicker">Trắc nghiệm</div><h2 id="mq-title"></h2></div>
+  <div class="progress"><div class="bar"><i id="mq-pb"></i></div><div class="lbl num"><span id="mq-curr">0</span> / <span id="mq-total">0</span></div></div>
+  <div class="scoreline">
+    <div class="sgroup">
+      <span class="sc ok"><span data-ico="check"></span>Đúng <b class="num" id="mq-ok">0</b></span>
+      <span class="sc bad"><span data-ico="x"></span>Sai <b class="num" id="mq-bad">0</b></span>
+      <span class="sc neutral">Còn lại <b class="num" id="mq-left">0</b></span>
+    </div>
+    <button class="btn btn-ghost btn-sm" data-act="mqFinish"><span data-ico="flag"></span>Kết thúc</button>
+  </div>
+  <div class="qbox">
+    <div class="qbox-top"></div>
+    <div class="qbody">
+      <div class="mq-meta"><span id="mq-topic"></span><span class="q-label num" id="mq-ref"></span></div>
+      <div class="mq-q md" id="mq-q"></div>
+      <div class="opts" id="mq-opts"></div>
+      <div id="mq-result" aria-live="polite"></div>
+      <div class="q-nav">
+        <button class="btn btn-ghost" id="mq-prev" data-act="mqPrev"><span data-ico="left"></span>Câu trước</button>
+        <button class="btn btn-primary" id="mq-next" data-act="mqNext">Câu tiếp theo<span data-ico="right"></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="navpanel">
+    <h4><span>Danh sách câu hỏi</span><span class="legend"><span><i class="ok"></i>Đúng</span><span><i class="bad"></i>Sai</span><span><i></i>Chưa làm</span></span></h4>
+    <div class="navgrid" id="mq-nav"></div>
+  </div>
+</section>
+
+<!-- ═════════ MCQ SETUP ═════════ -->
+<section id="v-mqsetup" class="view narrow" hidden>
+  <div class="panel">
+    <h2>Kiểm tra theo chủ đề</h2>
+    <p class="sub">Chọn một hoặc nhiều chủ đề, sau đó chọn số câu hỏi ngẫu nhiên muốn làm.</p>
+    <div class="setup-row">
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" data-act="mqsAll">Chọn tất cả</button>
+        <button class="btn btn-ghost btn-sm" data-act="mqsNone">Bỏ chọn</button>
+      </div>
+    </div>
+    <div class="unit-grid" id="mqs-grid"></div>
+    <div class="setup-row">
+      <div class="seg" id="mqs-count" role="group" aria-label="Số câu hỏi"></div>
+      <label class="numfield">Hoặc nhập số câu <input type="number" id="mqs-n" min="1" inputmode="numeric" placeholder="Tất cả"></label>
+    </div>
+    <div class="setup-sum" id="mqs-sum"></div>
+    <button class="btn btn-primary btn-lg btn-block" id="mqs-go" data-act="mqsStart"><span data-ico="rocket"></span>Bắt đầu kiểm tra</button>
+  </div>
+</section>
+
 <!-- ═════════ END ═════════ -->
 <section id="v-end" class="view narrow" hidden>
   <div class="end">
@@ -426,7 +528,7 @@ footer b{color:var(--ink-2);font-weight:700}
     <p class="msg" id="end-msg"></p>
     <div class="stats3" id="end-stats"></div>
     <div class="review" id="end-review" hidden>
-      <h3><span data-ico="book"></span>Các từ cần ôn lại</h3>
+      <h3><span data-ico="book"></span><span id="end-rv-title">Các từ cần ôn lại</span></h3>
       <ul class="review-list" id="end-review-list"></ul>
     </div>
     <div class="end-actions" id="end-actions"></div>
@@ -435,7 +537,7 @@ footer b{color:var(--ink-2);font-weight:700}
 
 </main>
 
-<footer>© 2026 <b>Terms Master Study</b> · Technical English Glossary · Created by Quang Son</footer>
+<footer>© 2026 <b>Master Study</b> · ICT · Cơ khí · Ngữ âm và Âm vị học · Created by Quang Son</footer>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -1093,15 +1195,258 @@ const DEFAULT_DATA = {
 };
 
 // ============================================================================
+// QUIZ DATASET – Ngữ âm và Âm vị học (trắc nghiệm) · nguồn: tổng hợp câu hỏi & giải thích chi tiết
+// ============================================================================
+const QUIZ_DATA = {
+  phon: {
+    topics: [
+      {"id":1,"title":"Đại cương Ngữ âm học, Âm vị học & Phiên âm","short":"Đại cương & Phiên âm","qs":[
+        {"id": "1-1", "ref": "Câu 1", "q": "Which of the following statements is correct?", "o": ["Phonology studies the ways phonemes function in language.", "Phonology aims to provide the set of features, or properties, that can describe all sounds in human language.", "Phonology deals with the articulatory and acoustic aspects of speech sounds.", "Phonology provides the means for describing speech sounds."], "a": 0, "e": "**Âm vị học (Phonology)** nghiên cứu hệ thống âm vị, quy luật tổ chức và cách các âm vị vận hành, thực hiện chức năng phân biệt nghĩa trong một ngôn ngữ cụ thể. Các phương án B, C, D là đối tượng nghiên cứu của **Ngữ âm học (Phonetics)** (nghiên cứu bản chất vật lý, cấu âm, âm học và cách miêu tả mọi âm thanh ngôn ngữ loài người)."},
+        {"id": "1-2", "ref": "Câu 2", "q": "Which of the following statements is incorrect?", "o": ["The phonetic representation of utterances shows what the speakers know about the pronunciation of utterances.", "The phonemic representation of utterances shows what speakers know about the abstract underlying phonology.", "The phonemic representation of utterances shows the finer points of the sounds or segments in pronunciation.", "The phonetic representation of utterances shows the non-distinctive features of the sounds."], "a": 2, "e": "Biểu diễn âm vị học (*phonemic representation*, viết trong `/ /`) chỉ thể hiện các âm vị trừu tượng mang tính khu biệt, **không** thể hiện các chi tiết phát âm tinh tế (*finer points* như bật hơi, mũi hóa, vô thanh hóa). Các chi tiết tinh tế đó thuộc về biểu diễn ngữ âm học (*phonetic representation*, viết trong `[ ]`)."},
+        {"id": "1-3", "ref": "Câu 3", "q": "Broad (Phonemic) transcription is written between ____.", "o": ["square brackets `[ ]`", "parentheses `( )`", "slanted lines `/ /`", "quotation marks `\" \"`"], "a": 2, "e": "Phiên âm âm vị học (*phonemic transcription*) hay còn gọi là phiên âm rộng (*broad transcription*) luôn được đặt giữa hai dấu gạch chéo `/ /`."},
+        {"id": "1-4", "ref": "Câu 4", "q": "The phonetic (narrow) transcription is written between ____.", "o": ["`/ /`", "`[ ]`", "`{ }`", "`( )`"], "a": 1, "e": "Phiên âm ngữ âm học (*phonetic transcription*) hay phiên âm hẹp (*narrow transcription*) ghi lại chi tiết cách phát âm thực tế (các allophones), luôn được đặt trong ngoặc vuông `[ ]`."},
+        {"id": "1-5", "ref": "Câu 5", "q": "Phonetic transcription is the symbol for ____.", "o": ["a precise pronunciation of a sound", "a phoneme", "A and B"], "a": 0, "e": "Phiên âm ngữ âm (*phonetic transcription*) ký hiệu hóa cách phát âm chính xác, chi tiết của một âm thanh thực tế trong lời nói, còn ký hiệu cho một âm vị (*phoneme*) là *phonemic transcription*."},
+        {"id": "1-6", "ref": "Câu 6", "q": "Phonemic transcription is the symbol for ____.", "o": ["a precise pronunciation of a sound", "a phoneme", "A and B"], "a": 1, "e": "Phiên âm âm vị (*phonemic transcription*) chỉ dùng để biểu thị các âm vị (*phonemes*)."},
+        {"id": "1-7", "ref": "Câu 7", "q": "A consonant is a ____ phoneme.", "o": ["super-segmental", "segmental", "over-segmental", "allophone"], "a": 1, "e": "Nguyên âm (vowels) và phụ âm (consonants) là các **âm vị đoạn tính (segmental phonemes)** — những đơn vị rời rạc nối tiếp nhau theo trục thời gian."},
+        {"id": "1-8", "ref": "Câu 8", "q": "Stress, intonation, and juncture are ____ phonemes.", "o": ["segmental", "consonants and vowels", "supra-segmental", "all of the above"], "a": 2, "e": "Trọng âm (stress), ngữ điệu (intonation), thanh điệu (tone) và chỗ ngắt/nối (juncture) là các yếu tố **siêu đoạn tính (supra-segmental phonemes)** vì chúng trải dài trên nhiều hơn một đoạn âm (âm tiết, từ, câu)."},
+        {"id": "1-9", "ref": "Câu 9", "q": "Stress, able to cause a change in meaning of a word, is a ____ phoneme.", "o": ["segmental", "supra-segmental", "over-segmental", "B and C"], "a": 1, "e": "Trọng âm (ví dụ: *'record* (N) vs *re'cord* (V)) có khả năng phân biệt nghĩa nên nó là một âm vị siêu đoạn tính (*supra-segmental phoneme*). Thuật ngữ *over-segmental* không tồn tại trong ngôn ngữ học."}
+      ]},
+      {"id":2,"title":"Cơ quan phát âm & Cơ chế tạo âm","short":"Cơ quan phát âm","qs":[
+        {"id": "2-1", "ref": "Câu 10", "q": "Which of the following is NOT considered (an) articulator(s)?", "o": ["The tongue", "The lips", "The velum", "The ears"], "a": 3, "e": "Các cơ quan cấu âm (*articulators*) tham gia tạo ra âm thanh lời nói gồm lưỡi (tongue), môi (lips), ngạc mềm (velum), răng, lợi... Tai (*the ears*) là cơ quan thính giác dùng để tiếp nhận âm thanh, không phải cơ quan cấu âm."},
+        {"id": "2-2", "ref": "Câu 11", "q": "The organs of articulation are located ____.", "o": ["along the vocal tract", "in the chest", "in the throat", "in the head"], "a": 0, "e": "Các cơ quan cấu âm phân bố dọc theo đường dẫn khí phát âm (*along the vocal tract*), kéo dài từ thanh quản lên khoang họng, khoang miệng và khoang mũi. *(Lưu ý: Nếu câu hỏi là \"The organs of the vocal tract are located in...\" với đáp án D là \"all of the above\" gồm đầu, ngực, họng thì chọn D vì bộ máy phát âm tính từ phổi ở ngực lên họng và đầu).*"},
+        {"id": "2-3", "ref": "Câu 12", "q": "The vocal tract is the air passage beginning with the lungs and ending in ____.", "o": ["the larynx", "the mouth", "the nose", "the mouth and the nose (B & C)"], "a": 3, "e": "Đường dẫn khí phát âm (*vocal tract*) bắt đầu từ phổi (nơi đẩy luồng hơi đi lên), qua khí quản, thanh quản, hầu và kết thúc ở hai cửa thoát khí là **khoang miệng (the mouth)** và **khoang mũi (the nose)**."},
+        {"id": "2-4", "ref": "Câu 13", "q": "The vocal sounds are produced in the ____.", "o": ["trachea", "larynx", "lungs", "pharynx"], "a": 1, "e": "Thanh quản (*larynx*) chứa hai dây thanh âm (*vocal folds*), là nơi luồng hơi từ phổi đi qua làm rung dây thanh để tạo ra âm thanh cơ bản (*vocal sounds / phonation*)."},
+        {"id": "2-5", "ref": "Câu 14", "q": "Vocal folds are two ____ located in the ____.", "o": ["strings / trachea", "elastic bands of tissue / larynx", "pieces of cartilage / pharynx", "muscles / mouth"], "a": 1, "e": "Dây thanh âm (*vocal folds/cords*) là hai dải mô đàn hồi (*two elastic bands of tissue*) nằm bên trong thanh quản (*larynx*)."},
+        {"id": "2-6", "ref": "Câu 15", "q": "The produced vocal sounds are resonated and modified in the ____.", "o": ["nose", "pharynx", "mouth", "resonators (resonance chamber)"], "a": 3, "e": "Âm thanh tạo ra từ thanh quản được cộng hưởng và biến đổi chất lượng trong các **khoang cộng hưởng (resonators / resonance chamber)**, bao gồm cả khoang họng, khoang miệng và khoang mũi."},
+        {"id": "2-7", "ref": "Câu 16", "q": "After passing the larynx, the airstream goes through the ____.", "o": ["mouth", "nose", "vocal tract", "vocal folds"], "a": 2, "e": "Sau khi đi qua thanh quản (*larynx*), luồng hơi tiếp tục đi qua phần trên của đường dẫn khí phát âm (*vocal tract* — gồm họng, miệng, mũi)."},
+        {"id": "2-8", "ref": "Câu 17", "q": "Articulators are the ____ of the vocal tract involving in articulation.", "o": ["the mouth", "unmovable organs", "movable organs", "a and b"], "a": 2, "e": "Trong ngữ âm học cấu âm, *articulators* (cơ quan cấu âm chủ động) là các cơ quan có thể di chuyển được (*movable organs*) như lưỡi, môi dưới, ngạc mềm... tiếp xúc với các điểm cấu âm cố định (*points of articulation*)."},
+        {"id": "2-9", "ref": "Câu 18", "q": "Which of the following is NOT a point of articulation?", "o": ["upper lip", "velum", "alveolar ridge", "lower lip"], "a": 3, "e": "Môi dưới (*lower lip*) di chuyển được nên là **cơ quan cấu âm chủ động (articulator)**, không phải điểm cấu âm thụ động (*point/place of articulation*). Môi trên, ngạc mềm, lợi trên là các điểm cấu âm."},
+        {"id": "2-10", "ref": "Câu 19", "q": "The most movable speech instrument (articulator) along the vocal tract is ____.", "o": ["the tongue", "the teeth", "the lips", "the vocal folds"], "a": 0, "e": "Lưỡi (*the tongue*) là cơ quan linh hoạt nhất, có thể di chuyển đến nhiều vị trí và tạo nhiều hình dáng khác nhau để cấu âm hầu hết các nguyên âm và phụ âm."},
+        {"id": "2-11", "ref": "Câu 20", "q": "The velum is the front part of the roof of the mouth which is formed by a bony structure.", "o": ["True", "False"], "a": 1, "e": "**Ngạc cứng (hard palate)** mới là phần phía trước của vòm miệng có cấu trúc xương (*bony structure*). **Ngạc mềm (velum / soft palate)** nằm ở phía sau và là mô mềm, có thể nâng lên hoặc hạ xuống."},
+        {"id": "2-12", "ref": "Câu 21", "q": "To let the airstream escape through the nose, the ____ must be lowered.", "o": ["tongue", "velum", "jaw", "hard palate"], "a": 1, "e": "Khi ngạc mềm (*velum / soft palate*) hạ xuống (*lowered*), lối thông lên khoang mũi mở ra, cho phép luồng hơi thoát qua mũi để tạo thành các âm mũi (*nasals* như `/m, n, ŋ/`)."},
+        {"id": "2-13", "ref": "Câu 22", "q": "To prevent the airstream from escaping through the nose, the soft palate (velum) must be ____.", "o": ["closed", "lowered", "raised", "A & C"], "a": 2, "e": "Khi ngạc mềm (*soft palate / velum*) nâng lên (*raised*), nó áp sát vào thành sau họng, bịt kín đường lên mũi để toàn bộ luồng hơi thoát ra qua khoang miệng (tạo âm miệng – *oral sounds*)."},
+        {"id": "2-14", "ref": "Câu 23", "q": "A sound in which the air escapes through the mouth is a(n) ____ sound.", "o": ["oral", "nasal", "oralized", "nasalized"], "a": 0, "e": "Âm có luồng hơi thoát ra hoàn toàn qua khoang miệng (khi ngạc mềm nâng lên) gọi là âm miệng (*oral sound*)."},
+        {"id": "2-15", "ref": "Câu 24", "q": "When the glottis is wide apart (open as far as possible and vocal bands are not under tension), we can ____.", "o": ["produce all consonants", "produce vowels", "breathe normally and produce some (voiceless) consonants", "produce vowels and consonants"], "a": 2, "e": "Khi thanh môn (*glottis*) mở rộng hết cỡ và dây thanh không căng, không khí đi qua tự do không gây rung. Đây là trạng thái khi ta **thở bình thường (breathe normally)** và phát âm các **phụ âm vô thanh (voiceless consonants)**."},
+        {"id": "2-16", "ref": "Câu 25", "q": "For the voiceless sounds to be produced, the glottis is ____.", "o": ["narrow", "mid-open", "wide apart", "tightly closed"], "a": 2, "e": "Để tạo âm vô thanh (*voiceless*), hai dây thanh tách rộng (*wide apart*) để luồng hơi đi qua không làm dây thanh rung."},
+        {"id": "2-17", "ref": "Câu 26", "q": "A sound produced while the vocal folds are NOT vibrating is called ____.", "o": ["voiced sound", "consonants", "voiceless sound", "vowels"], "a": 2, "e": "Không có sự rung động của dây thanh âm -> âm vô thanh (*voiceless sound*). Ngược lại, có sự rung động của dây thanh âm -> âm hữu thanh (*voiced sound*)."},
+        {"id": "2-18", "ref": "Câu 27", "q": "For the voiced sounds to be produced, the glottis is ____ (Vibration happens when ____).", "o": ["narrow (vocal folds are under tension and partially opened / loosely together)", "wide apart", "tightly closed", "fully open"], "a": 0, "e": "Để dây thanh rung và tạo âm hữu thanh (*voiced*), thanh môn phải khép hẹp (*narrow*), hai dây thanh căng và khép nhẹ lại gần nhau để luồng hơi đi qua tạo ra chu kỳ đóng-mở liên tục (rung động)."},
+        {"id": "2-19", "ref": "Câu 28", "q": "The vocal bands are firmly pressed together so that the airstream cannot pass between them; this is the position for ____.", "o": ["voiceless glottal fricative", "glottal stop sound", "voiceless sounds", "voiced sounds"], "a": 1, "e": "Khi hai dây thanh ép chặt vào nhau (*firmly pressed together*) chặn đứng luồng hơi rồi bật mở đột ngột, ta tạo ra **âm tắc thanh hầu (glottal stop `[ʔ]`)**."},
+        {"id": "2-20", "ref": "Câu 29", "q": "The position of the glottis for the first sound in the word \"knight\" (`/n/`) and \"laugh\" (`/l/`) is ____.", "o": ["wide apart", "narrow", "tightly closed", "fully open"], "a": 1, "e": "Trong *knight* (`/naɪt/`), chữ `k` câm nên âm đầu là `/n/` (hữu thanh). Trong *laugh* (`/lɑːf/`), âm đầu là `/l/` (hữu thanh). Cả hai đều là âm hữu thanh nên thanh môn ở trạng thái khép hẹp (*narrow*) để dây thanh rung."},
+        {"id": "2-21", "ref": "Câu 30", "q": "For the voiceless glottal semi-consonant (`/h/`) to be produced, the glottis is ____.", "o": ["mid-closed", "partly opened", "tightly closed", "narrow"], "a": 3, "e": "Âm xát thanh hầu `/h/` được tạo ra khi thanh môn thu hẹp lại (*narrow*) vừa đủ để luồng hơi đi qua tạo tiếng xát nhẹ tại thanh môn nhưng không làm dây thanh rung."},
+        {"id": "2-22", "ref": "Câu 31", "q": "Lips can be pressed together, brought into contact with the teeth or rounded to produce the lip-shape for ____.", "o": ["consonants", "bilabial plosives", "vowels and some consonants", "vowels"], "a": 2, "e": "Môi tham gia tạo cả **phụ âm** (ép hai môi tạo `/p, b, m/`, môi chạm răng tạo `/f, v/`, tròn môi tạo `/w/`) lẫn **nguyên âm** (tròn môi `/uː, ɔː/`, dẹt môi `/iː/`, trung tính `/ə/`)."},
+        {"id": "2-23", "ref": "Câu 32", "q": "English vowels and consonants are different from each other in ____.", "o": ["voicing", "manner of articulation (how much they obstruct the airstream)", "distribution (what position they can occupy in a syllable)", "B & C"], "a": 3, "e": "Nguyên âm và phụ âm khác nhau ở 2 tiêu chí cốt lõi:\n1. **Cách thức cấu âm / Mức độ cản trở luồng hơi** (Nguyên âm: luồng hơi đi ra tự do; Phụ âm: luồng hơi bị cản trở hoàn toàn hoặc một phần).\n2. **Phân bố trong âm tiết (distribution)** (Nguyên âm đóng vai trò đỉnh âm tiết - peak/nucleus; Phụ âm thường nằm ở rìa âm tiết - onset/coda)."}
+      ]},
+      {"id":3,"title":"Phụ âm (Consonants)","short":"Phụ âm","qs":[
+        {"id": "3-1", "ref": "Câu 33", "q": "All the consonants are produced with ____.", "o": ["an extra puff of the air strongly expelled", "an obstruction of the airstream (complete or partial)", "no vibration of the vocal cords", "vibration of the vocal cords"], "a": 1, "e": "Đặc trưng cấu âm định nghĩa phụ âm là luồng hơi từ phổi đi lên bị **cản trở hoàn toàn hoặc một phần** (*complete or partial obstruction of the airstream*) tại một điểm nào đó trong đường phát âm."},
+        {"id": "3-2", "ref": "Câu 34", "q": "In manner of articulation, the important factor to help distinguish consonants & vowels is ____.", "o": ["voicing", "obstruction to airflow", "lip shape", "tongue height"], "a": 1, "e": "Yếu tố quyết định phân biệt phụ âm và nguyên âm về mặt cấu âm là **sự cản trở luồng hơi (obstruction to airflow)**."},
+        {"id": "3-3", "ref": "Câu 35", "q": "Consonants are classified according to their place of articulation, manner of articulation and ____.", "o": ["vibrations of vocal bands (voicing)", "position of occurrence", "position of tongue", "lip shape"], "a": 0, "e": "3 tiêu chí kinh điển để miêu tả và phân loại phụ âm (V-P-M): **Tính hữu thanh/vô thanh (Voicing - vibrations of vocal bands)**, **Vị trí cấu âm (Place of articulation)**, và **Phương thức cấu âm (Manner of articulation)**."},
+        {"id": "3-4", "ref": "Câu 36", "q": "The place of articulation of a sound is ____.", "o": ["a point of contact between an articulator and a point of articulation", "where the air flow is obstructed", "how the sound is produced", "A and B"], "a": 3, "e": "Vị trí cấu âm (*place of articulation*) là nơi luồng hơi bị cản trở, tức là điểm tiếp xúc (hoặc tiếp cận) giữa cơ quan cấu âm chủ động và điểm cấu âm thụ động. (C là *manner of articulation*)."},
+        {"id": "3-5", "ref": "Câu 37", "q": "Two sounds are said to be homorganic when they share the same ____.", "o": ["voice", "organ/place of articulation", "manner", "sound"], "a": 1, "e": "Các âm đồng vị (*homorganic sounds*) là những âm được tạo ra bởi **cùng một cơ quan/vị trí cấu âm** (ví dụ: `/p, b, m/` đều là âm hai môi - bilabial; `/t, d, n/` đều là âm lợi - alveolar)."},
+        {"id": "3-6", "ref": "Câu 38", "q": "____ is NOT a type of consonant classified according to the place of articulation.", "o": ["Palatal", "Velar", "Plosive (hoặc Lateral)", "Dental"], "a": 2, "e": "*Palatal* (ngạc cứng), *Velar* (ngạc mềm), *Dental* (răng) là phân loại theo **Vị trí cấu âm (Place)**. *Plosive* (âm tắc) và *Lateral* (âm bên) là phân loại theo **Phương thức cấu âm (Manner)**."},
+        {"id": "3-7", "ref": "Câu 39", "q": "____ are pronounced with the contact between two lips.", "o": ["Labio-dentals", "Bilabials", "Alveolars", "Dentals"], "a": 1, "e": "Âm hai môi (*Bilabials*: `/p, b, m, w/`) được tạo ra nhờ sự tiếp xúc giữa môi trên và môi dưới."},
+        {"id": "3-8", "ref": "Câu 40", "q": "____ are pronounced with the contact made between lower lip and upper teeth.", "o": ["Bilabials", "Alveolars", "Labio-dentals", "Dentals"], "a": 2, "e": "Âm môi-răng (*Labio-dentals*: `/f, v/`) tạo ra khi môi dưới chạm vào răng cửa hàm trên."},
+        {"id": "3-9", "ref": "Câu 41", "q": "____ are pronounced with the tongue tip between lower and upper teeth.", "o": ["Labio-dentals", "Bilabials", "Dentals", "Alveolars"], "a": 2, "e": "Âm răng (*Dentals / Interdentals*: `/θ, ð/`) được cấu âm khi đầu lưỡi đặt giữa (hoặc chạm sát) răng trên và răng dưới."},
+        {"id": "3-10", "ref": "Câu 42", "q": "Palato-alveolar (post-alveolar) is the sound made ____.", "o": ["as a very rapidly articulated non-syllabic segment", "just behind the alveolar ridge", "with the identical articulation to that of the long vowel `[iː]`", "with the tongue at the alveolar ridge"], "a": 1, "e": "Âm sau lợi / ngạc-lợi (*Palato-alveolar / Post-alveolar*: `/ʃ, ʒ, tʃ, dʒ, r/`) được tạo ra ở vị trí **ngay phía sau gờ lợi (just behind the alveolar ridge)**."},
+        {"id": "3-11", "ref": "Câu 43", "q": "Palatal is made ____.", "o": ["at the hard palate", "at the soft area toward the rear of the roof of the mouth", "at the teeth ridge", "with the tongue placed against the teeth"], "a": 0, "e": "Âm ngạc cứng (*Palatal*: `/j/`) được tạo ra tại **ngạc cứng (hard palate)**. (B là velar, C là alveolar, D là dental)."},
+        {"id": "3-12", "ref": "Câu 44", "q": "The sounds in which the airstream is completely obstructed (stopped) in the oral cavity and then released sharply with a small plosion are ____.", "o": ["fricatives", "approximants", "affricates", "plosives (stops)"], "a": 3, "e": "**Âm tắc / âm nổ (Plosives / Stops)**: `/p, b, t, d, k, ɡ/` có đặc trưng chặn hoàn toàn luồng hơi trong khoang miệng rồi bật mở đột ngột tạo tiếng nổ nhỏ."},
+        {"id": "3-13", "ref": "Câu 45", "q": "The sounds in which the airstream flow is partially obstructed (severe restriction) in the oral cavity and forced to escape through a narrow passage with a friction are ____.", "o": ["Fricatives", "Affricates", "Plosives", "Nasals"], "a": 0, "e": "**Âm xát (Fricatives)**: `/f, v, θ, ð, s, z, ʃ, ʒ, h/` tạo ra khi luồng hơi bị cản trở một phần, ép đi qua khe hẹp tạo tiếng ma sát (*friction*)."},
+        {"id": "3-14", "ref": "Câu 46", "q": "The fricatives articulated with a strong hissing noise are called ____.", "o": ["plosives", "groove fricatives", "slit fricatives", "sibilants"], "a": 3, "e": "Các âm xát có tiếng rít mạnh đặc trưng (*strong hissing noise*) như `/s, z, ʃ, ʒ/` (và cả `/tʃ, dʒ/`) được gọi là **âm xuýt (sibilants)**."},
+        {"id": "3-15", "ref": "Câu 47", "q": "The affricates `[tʃ]` and `[dʒ]` are ____ (begin like a plosive/stop but end like a fricative).", "o": ["consonants produced with a continuous airflow through the mouth", "consonants produced with the complete stoppage of the air in the mouth which causes explosion", "consonants produced with the lowering of the soft palate", "produced with an initial stop then with a slow separation of the tongue to make friction"], "a": 3, "e": "**Âm tắc-xát (Affricates)** bắt đầu bằng việc chặn hơi hoàn toàn như âm tắc (*stop/plosive*), sau đó tách cơ quan cấu âm chậm rãi tạo ra tiếng xát (*fricative*)."},
+        {"id": "3-16", "ref": "Câu 48", "q": "Nasal sounds are produced ____.", "o": ["with the airstream released through the oral cavity", "with the continuous air flow through the mouth", "with the velum being lowered", "A & B"], "a": 2, "e": "**Âm mũi (Nasals)**: `/m, n, ŋ/` được tạo ra khi khoang miệng bị chặn kín và **ngạc mềm hạ xuống (velum being lowered)** để luồng hơi thoát ra qua đường mũi."},
+        {"id": "3-17", "ref": "Câu 49", "q": "Plosives and nasals are different from each other in ____.", "o": ["place of articulation", "way to obstruct the air flow", "position of the velum", "B and C"], "a": 3, "e": "Âm tắc (`/p, b, t, d, k, ɡ/`) và âm mũi (`/m, n, ŋ/`) có thể cùng vị trí cấu âm (ví dụ `/b/` và `/m/` đều là bilabial). Chúng khác nhau ở **vị trí ngạc mềm** (plosives: ngạc mềm nâng; nasals: ngạc mềm hạ) và **cách thoát/cản hơi** (plosives chặn rồi bật nổ qua miệng; nasals thoát liên tục qua mũi) → đáp án **B and C**."},
+        {"id": "3-18", "ref": "Câu 50", "q": "The ____ consonant is made with the airstream escaping along the sides of the tongue.", "o": ["approximant", "lateral", "semi-vowel", "fricative"], "a": 1, "e": "**Âm bên (Lateral)** `/l/` được cấu âm bằng cách đặt đầu lưỡi chạm lợi trên để chặn đường giữa, buộc luồng hơi thoát ra dọc theo **hai bên rìa lưỡi (along the sides of the tongue)**."},
+        {"id": "3-19", "ref": "Câu 51", "q": "Which of the following is a glide?", "o": ["`[l]`", "`[r]`", "`[j]`", "`[z]`"], "a": 2, "e": "Trong tiếng Anh có 2 âm lướt / bán nguyên âm (*glides / semi-vowels*) là **`[j]`** và **`[w]`**. (`[l]` và `[r]` là *liquids*; `[z]` là *fricative*)."},
+        {"id": "3-20", "ref": "Câu 52", "q": "Sonorants include ____.", "o": ["vowels, nasals, and voiced affricates", "vowels, nasals, and voiceless stops", "vowels, nasals, liquids and glides", "vowels, nasals, fricatives and liquids"], "a": 2, "e": "**Âm vang (Sonorants)** là những âm có luồng hơi thoát ra tương đối tự do, có độ vang lớn và luôn hữu thanh trong tiếng Anh, bao gồm: **nguyên âm (vowels), âm mũi (nasals `/m, n, ŋ/`), âm lỏng (liquids `/l, r/`) và âm lướt (glides `/w, j/`)**. Ngược lại, stops, fricatives và affricates là *obstruents* (âm ồn)."},
+        {"id": "3-21", "ref": "Câu 53", "q": "`/b, d, ɡ/` are called ____ consonants, and they are produced with ____ force than the fortis ones.", "o": ["fortis / more", "lenis / less", "devoiced / same", "voiceless / most"], "a": 1, "e": "Phụ âm hữu thanh (`/b, d, ɡ, v, ð, z, ʒ, dʒ/`) gọi là **âm yếu (lenis)** vì được phát âm với lực cơ bắp và lực đẩy hơi **yếu hơn (less force)** so với các phụ âm vô thanh tương ứng gọi là **âm mạnh (fortis)**."},
+        {"id": "3-22", "ref": "Câu 54", "q": "Which of the following statements is NOT TRUE?", "o": ["Nasals are continuant sounds.", "Hissing sound is a characteristic of fricatives.", "The fortis fricatives and plosives in final position often shorten the vowel preceding them.", "Plosives are produced with the total or partial obstruction of the airstream."], "a": 3, "e": "Câu D sai vì âm tắc (*plosives*) chỉ được tạo ra với sự cản trở **hoàn toàn (total/complete obstruction)** của luồng hơi, không bao giờ là cản trở một phần (*partial* là của fricatives)."},
+        {"id": "3-23", "ref": "Câu 55.1", "q": "Which symbol corresponds to the description: **voiceless labiodental fricative**?", "o": ["`[θ]`", "`[s]`", "`[v]`", "`[f]`"], "a": 3, "e": "Dựa vào bảng phụ âm tiếng Anh (IPA Consonant Chart), đối chiếu 3 trục: **Voicing** (hữu thanh/vô thanh) – **Place** (vị trí) – **Manner** (phương thức). Hữu thanh tương ứng là `[v]`."},
+        {"id": "3-24", "ref": "Câu 55.2", "q": "Which symbol corresponds to the description: **voiced labiodental fricative**?", "o": ["`[v]`", "`[z]`", "`[ð]`", "`[f]`"], "a": 0, "e": "Dựa vào bảng phụ âm tiếng Anh (IPA Consonant Chart), đối chiếu 3 trục: **Voicing** (hữu thanh/vô thanh) – **Place** (vị trí) – **Manner** (phương thức)."},
+        {"id": "3-25", "ref": "Câu 55.3", "q": "Which symbol corresponds to the description: **voiceless dental fricative**?", "o": ["`[θ]`", "`[ð]`", "`[s]`", "`[ʃ]`"], "a": 0, "e": "Dựa vào bảng phụ âm tiếng Anh (IPA Consonant Chart), đối chiếu 3 trục: **Voicing** (hữu thanh/vô thanh) – **Place** (vị trí) – **Manner** (phương thức). Ví dụ: *think*."},
+        {"id": "3-26", "ref": "Câu 55.4", "q": "Which symbol corresponds to the description: **voiceless affricate**?", "o": ["`[t]`", "`[ʃ]`", "`[tʃ]`", "`[dʒ]`"], "a": 2, "e": "Dựa vào bảng phụ âm tiếng Anh (IPA Consonant Chart), đối chiếu 3 trục: **Voicing** (hữu thanh/vô thanh) – **Place** (vị trí) – **Manner** (phương thức). Ví dụ: *church*."},
+        {"id": "3-27", "ref": "Câu 55.5", "q": "Which symbol corresponds to the description: **voiced palato-alveolar affricate**?", "o": ["`[ʒ]`", "`[ʃ]`", "`[tʃ]`", "`[dʒ]`"], "a": 3, "e": "Dựa vào bảng phụ âm tiếng Anh (IPA Consonant Chart), đối chiếu 3 trục: **Voicing** (hữu thanh/vô thanh) – **Place** (vị trí) – **Manner** (phương thức). Ví dụ: *judge*."},
+        {"id": "3-28", "ref": "Câu 55.6", "q": "Which symbol corresponds to the description: **voiced palato-alveolar fricative**?", "o": ["`[dʒ]`", "`[ʃ]`", "`[ʒ]`", "`[z]`"], "a": 2, "e": "Dựa vào bảng phụ âm tiếng Anh (IPA Consonant Chart), đối chiếu 3 trục: **Voicing** (hữu thanh/vô thanh) – **Place** (vị trí) – **Manner** (phương thức). Ví dụ: *measure*."},
+        {"id": "3-29", "ref": "Câu 55.7", "q": "Which symbol corresponds to the description: **voiced velar nasal**?", "o": ["`[ɡ]`", "`[n]`", "`[ŋ]`", "`[m]`"], "a": 2, "e": "Dựa vào bảng phụ âm tiếng Anh (IPA Consonant Chart), đối chiếu 3 trục: **Voicing** (hữu thanh/vô thanh) – **Place** (vị trí) – **Manner** (phương thức). Ví dụ: *sing*."},
+        {"id": "3-30", "ref": "Câu 55.8", "q": "Which symbol corresponds to the description: **voiced bilabial nasal**?", "o": ["`[m]`", "`[ŋ]`", "`[n]`", "`[b]`"], "a": 0, "e": "Dựa vào bảng phụ âm tiếng Anh (IPA Consonant Chart), đối chiếu 3 trục: **Voicing** (hữu thanh/vô thanh) – **Place** (vị trí) – **Manner** (phương thức)."},
+        {"id": "3-31", "ref": "Câu 56", "q": "Which of the following groups contains a segment that differs in VOICING from the other segments?", "o": ["`[z, d, θ, b]`", "`[m, n, ŋ, ð]`", "`[w, j, r, l]`", "`[b, d, ɡ, z]`"], "a": 0, "e": "Trong nhóm A, `[z, d, b]` là phụ âm hữu thanh (*voiced*), chỉ có **`[θ]`** là phụ âm vô thanh (*voiceless*). Các nhóm B, C, D tất cả đều là âm hữu thanh."},
+        {"id": "3-32", "ref": "Câu 57 (a)", "q": "Which of the following groups contains a segment that differs in MANNER of articulation from the other segments?", "o": ["`[w, r, j]`", "`[p, b, d]`", "`[t, d, ɡ]`", "`[θ, k, s]`"], "a": 3, "e": "`[θ, s]` là fricatives, còn **`[k]`** là stop/plosive."},
+        {"id": "3-33", "ref": "Câu 57 (b)", "q": "Which of the following groups contains a segment that differs in MANNER of articulation from the other segments?", "o": ["`[θ, ð, s, z]`", "`[w, r, j, l]`", "`[p, b, z, d]`", "`[t, d, ɡ, p]`"], "a": 2, "e": "`[p, b, d]` là stops/plosives, còn **`[z]`** là fricative."},
+        {"id": "3-34", "ref": "Câu 58", "q": "Which of the following groups contains a segment that differs in PLACE of articulation from the other segments?", "o": ["`[k, w, n, ɡ]`", "`[t, d, n, s]`", "`[p, m, w, b]`", "`[t, d, z, n]`"], "a": 0, "e": "Nhóm B và D đều là âm lợi (*alveolar*); nhóm C đều là âm môi (*bilabial / labio-velar*). Trong nhóm A, `[k, ɡ]` (velar) và `[w]` (labio-velar) có yếu tố ngạc mềm, còn **`[n]`** là âm lợi (*alveolar*)."},
+        {"id": "3-35", "ref": "Câu 59.1", "q": "The initial sound of **COLD** (`/k/`) is ____.", "o": ["alveolar", "velar", "palatal", "glottal"], "a": 1, "e": "`/k/` là âm tắc vô thanh ở vị trí **velar** (lưỡi sau chạm ngạc mềm)."},
+        {"id": "3-36", "ref": "Câu 59.2", "q": "The final sound in **ACHE** (`/k/`) is a ____.", "o": ["voiceless palatal plosive", "voiceless velar fricative", "voiceless velar plosive", "voiced velar plosive"], "a": 2, "e": "Chữ *ch* trong *ache* đọc là `/k/`: voiceless velar plosive."},
+        {"id": "3-37", "ref": "Câu 59.3", "q": "The initial sound of **CHEF** (`/ʃ/`) is ____.", "o": ["voiced, post-alveolar, fricative", "voiceless, post-alveolar, fricative", "voiceless, post-alveolar, affricate", "voiceless, alveolar, fricative"], "a": 1, "e": "*Chef* /ʃef/ – chữ *ch* đọc là `/ʃ/` (không phải `/tʃ/`)."},
+        {"id": "3-38", "ref": "Câu 59.4", "q": "Which word begins with a **voiceless, post-alveolar, fricative** sound?", "o": ["sue", "choose", "shoes", "juice"], "a": 2, "e": "*shoes* `/ʃuːz/` bắt đầu bằng `/ʃ/`. *choose* bắt đầu bằng `/tʃ/` (affricate), *juice* bằng `/dʒ/`, *sue* bằng `/s/` (alveolar)."},
+        {"id": "3-39", "ref": "Câu 59.5", "q": "Which word begins with a **voiceless, labio-dental, fricative** sound?", "o": ["phenomenon", "science", "vision", "thought"], "a": 0, "e": "*phenomenon* `/fəˈnɒmɪnən/` – **ph** đọc là `/f/`. *vision* bắt đầu bằng `/v/` (hữu thanh), *thought* bằng `/θ/`, *science* bằng `/s/`."},
+        {"id": "3-40", "ref": "Câu 59.6", "q": "The initial sound of **JAM** (`/dʒ/`) is a(n) ____.", "o": ["nasal", "plosive", "fricative", "affricate"], "a": 3, "e": "`/dʒ/` là voiced post-alveolar **affricate** (bắt đầu như âm tắc, kết thúc như âm xát)."},
+        {"id": "3-41", "ref": "Câu 59.7", "q": "The initial sound of **SPRING** (`/s/`) is a(n) ____.", "o": ["approximant", "plosive", "affricate", "fricative"], "a": 3, "e": "`/s/` là voiceless alveolar **fricative**."},
+        {"id": "3-42", "ref": "Câu 59.8", "q": "The initial sound in which word is a **voiced, bilabial, approximant**?", "o": ["wet", "yet", "red", "bet"], "a": 0, "e": "*wet* bắt đầu bằng `/w/` (voiced bilabial approximant). *yet* `/j/` là palatal, *red* `/r/` là post-alveolar, *bet* `/b/` là plosive."},
+        {"id": "3-43", "ref": "Câu 59.9", "q": "The final sound in **CLIMB** (`/klaɪm/`) is ____.", "o": ["`/m/`", "`/b/`", "`/mb/`", "`/n/`"], "a": 0, "e": "Chữ **b** trong *climb* là âm câm; âm cuối là `/m/`."},
+        {"id": "3-44", "ref": "Câu 59.10", "q": "The final sound in **DEBT** (`/det/`) is ____.", "o": ["`/b/`", "`/d/`", "`/bt/`", "`/t/`"], "a": 3, "e": "Chữ **b** trong *debt* là âm câm; âm cuối là `/t/`."},
+        {"id": "3-45", "ref": "Câu 59.11", "q": "The final consonant of **EIGHTHS** (`/eɪtθs/`) is ____.", "o": ["`/ð/`", "`/t/`", "`/s/`", "`/θ/`"], "a": 2, "e": "*eighths* `/eɪtθs/` kết thúc bằng cụm `/tθs/`; phụ âm cuối cùng là `/s/`."},
+        {"id": "3-46", "ref": "Câu 59.12", "q": "The final sound of which pair of words is identical?", "o": ["laugh / taught", "eve / of", "choose / loose", "his / hiss"], "a": 1, "e": "*eve* `/iːv/` và *of* `/ɒv/` đều kết thúc bằng `/v/`. Còn *choose* `/z/` ≠ *loose* `/s/`, *laugh* `/f/` ≠ *taught* `/t/`, *his* `/z/` ≠ *hiss* `/s/`."},
+        {"id": "3-47", "ref": "Câu 60.1", "q": "What is the main difference between `/b/` and `/m/`?", "o": ["place of articulation", "voicing", "manner of articulation", "lip rounding"], "a": 2, "e": "Cả hai đều voiced bilabial; `/b/` là plosive, `/m/` là nasal."},
+        {"id": "3-48", "ref": "Câu 60.2", "q": "What is the main difference between `/m/` and `/n/`?", "o": ["place of articulation", "manner of articulation", "voicing", "lip rounding"], "a": 0, "e": "Cả hai đều voiced nasal; `/m/` là bilabial, `/n/` là alveolar."},
+        {"id": "3-49", "ref": "Câu 60.3", "q": "What is the main difference between `/d/` and `/z/`?", "o": ["manner of articulation", "place of articulation", "lip rounding", "voicing"], "a": 0, "e": "Cả hai đều voiced alveolar; `/d/` là plosive, `/z/` là fricative."},
+        {"id": "3-50", "ref": "Câu 60.4", "q": "What is the main difference between `/n/` and `/z/`?", "o": ["manner of articulation", "place of articulation", "lip rounding", "voicing"], "a": 0, "e": "Cả hai đều voiced alveolar; `/n/` là nasal, `/z/` là fricative."},
+        {"id": "3-51", "ref": "Câu 61", "q": "Which of the following consonants is pronounced differently from the others?", "o": ["**ch**ampion", "**ch**ampagne", "**ch**ewing gum", "but**ch**er"], "a": 1, "e": "*champagne* (`/ʃæmˈpeɪn/`) là từ mượn tiếng Pháp nên `ch` phát âm là `/ʃ/`, các từ còn lại phát âm là `/tʃ/`."},
+        {"id": "3-52", "ref": "Câu 62", "q": "Which of the following words has the ending `{-ed}` pronounced differently?", "o": ["sentenced", "wandered", "arrived", "cried"], "a": 0, "e": "*sentence* kết thúc bằng âm vô thanh `/s/` nên `-ed` đọc là **`/t/`**. Các từ còn lại kết thúc bằng âm hữu thanh (`/ə/r, v, aɪ/`) nên `-ed` đọc là **`/d/`**."},
+        {"id": "3-53", "ref": "Câu 63", "q": "Phonetically (By manner), the fricative `/h/` is similar to a(n) ____; whereas phonemically (phonologically / in distribution), `/h/` is similar to a(n) ____.", "o": ["consonant / vowel", "vowel / consonant", "diphthong / consonant", "consonant / semi-vowel"], "a": 1, "e": "- **Về mặt ngữ âm (Phonetically):** Khi phát âm `/h/`, khoang miệng không cản trở luồng hơi mà mang sẵn khẩu hình của nguyên âm đứng ngay sau nó -> giống một **nguyên âm vô thanh (vowel)**.\n- **Về mặt âm vị / phân bố (Phonemically / In distribution):** `/h/` chỉ đứng ở vị trí đầu âm tiết trước nguyên âm (onset), không bao giờ đứng làm đỉnh âm tiết -> hành xử như một **phụ âm (consonant)**."},
+        {"id": "3-54", "ref": "Câu 64", "q": "The sounds that never occur in the final position (in British English) are ____.", "o": ["`/h, w, j, p/`", "`/p, t, k, r/`", "`/h, w, j, r/`", "`/h, ŋ, z, tʃ/`"], "a": 2, "e": "Trong tiếng Anh chuẩn Anh-Anh (RP - non-rhotic), 4 phụ âm `/h, w, j, r/` **không bao giờ xuất hiện ở vị trí cuối âm tiết/cuối từ** (coda)."},
+        {"id": "3-55", "ref": "Câu 65", "q": "`/ŋ/` never occurs at ____, and never occurs after a ____.", "o": ["initial position / long vowel, diphthong, or schwa (all of them)", "final position / short vowel", "medial position / consonant", "between vowels / diphthong"], "a": 0, "e": "Âm mũi ngạc mềm `/ŋ/` không bao giờ đứng đầu từ tiếng Anh (*initial position*), và nó chỉ đứng sau các nguyên âm ngắn `/ɪ, e, æ, ʌ, ɒ/` — không bao giờ đứng sau nguyên âm dài, nhị trùng âm hay âm schwa `/ə/`."},
+        {"id": "3-56", "ref": "Câu 66", "q": "In British English, the approximant sound (`/r/`) in 'card' is ____.", "o": ["rhotic", "non-rhotic (R-less)", "devoiced", "shortened"], "a": 1, "e": "Tiếng Anh-Anh (RP) là giọng **non-rhotic (R-less)**: âm `/r/` chỉ được phát âm khi đứng trước nguyên âm, và bị lược bỏ hoàn toàn khi đứng cuối từ hoặc trước phụ âm (như *card* `/kɑːd/`)."},
+        {"id": "3-57", "ref": "Câu 67", "q": "The semi-consonant (`/h/`) in 'behind' can be described as ____.", "o": ["voiceless", "voiced", "silent"], "a": 1, "e": "Thông thường `/h/` là âm vô thanh, nhưng khi đứng **giữa hai nguyên âm** (intervocalic position) như trong *behind* (`/bɪˈhaɪnd/`), *ahead*, dây thanh tiếp tục rung khiến `/h/` bị hữu thanh hóa thành `[ɦ]` (**voiced**)."}
+      ]},
+      {"id":4,"title":"Nguyên âm & Nhị trùng âm (Vowels & Diphthongs)","short":"Nguyên âm & Nhị trùng âm","qs":[
+        {"id": "4-1", "ref": "Câu 68", "q": "Vowels are characterised by which of the following properties?", "o": ["The place and manner of articulation", "The position of the velum and the shape of the pharynx", "The position of the uvula and the shape of the larynx", "Whether the tongue is high or low in the oral cavity and whether it is in the front or back"], "a": 3, "e": "Nguyên âm được phân loại chủ yếu dựa vào **độ nâng của lưỡi (tongue height: high/close – mid – low/open)**, **bộ phận lưỡi (tongue part: front – central – back)**, **hình dáng môi (lip shape)** và **độ dài/độ căng (length/tenseness)**."},
+        {"id": "4-2", "ref": "Câu 69", "q": "Which of the following factors is NOT a criterion to classify English simple vowels?", "o": ["tongue height", "tongue part", "voicing (hoặc place of articulation)", "length of sound (hoặc lip shape / muscle tension)"], "a": 2, "e": "Tất cả nguyên âm tiếng Anh đều là âm hữu thanh (*voiced*) và không có điểm cản hơi (*place of articulation*), nên **voicing** và **place of articulation** không dùng để phân loại nguyên âm."},
+        {"id": "4-3", "ref": "Câu 70", "q": "____ vowels are those for which the tongue is low in the mouth.", "o": ["central", "mid", "close", "open"], "a": 3, "e": "Khi lưỡi hạ thấp trong khoang miệng, khoảng không giữa lưỡi và vòm miệng mở rộng -> **nguyên âm mở (open / low vowels)** như `/æ, ɑː, ɒ/`."},
+        {"id": "4-4", "ref": "Câu 71", "q": "Which of the following statements is TRUE?", "o": ["All vowels are the peaks (centres) of syllables.", "Consonants are produced without obstruction of the airstream.", "All consonants are voiced.", "Vowels are produced with a complete closure in the vocal tract."], "a": 0, "e": "Mọi nguyên âm đều có tính âm tiết (*syllabic*), đóng vai trò là đỉnh/trung tâm (*peak/centre*) của âm tiết. B, C, D đều sai kiến thức cơ bản."},
+        {"id": "4-5", "ref": "Câu 72.1", "q": "Which vowel corresponds to the description: **long high front vowel**?", "o": ["`[e]`", "`[iː]`", "`[ɪ]`", "`[ɜː]`"], "a": 1, "e": "`[iː]` (như trong *seat*) là nguyên âm dài, cao, trước."},
+        {"id": "4-6", "ref": "Câu 72.2", "q": "Which vowel corresponds to the description: **long high back rounded (tense) vowel**?", "o": ["`[ɑː]`", "`[uː]`", "`[ʊ]`", "`[ɔː]`"], "a": 1, "e": "`[uː]` (như trong *food*) là nguyên âm dài, cao, sau, tròn môi."},
+        {"id": "4-7", "ref": "Câu 72.3", "q": "Which vowel corresponds to the description: **long mid back vowel**?", "o": ["`[ɑː]`", "`[ɒ]`", "`[ɜː]`", "`[ɔː]`"], "a": 3, "e": "`[ɔː]` (như trong *door*) là nguyên âm dài, giữa, sau."},
+        {"id": "4-8", "ref": "Câu 72.4", "q": "Which vowel corresponds to the description: **lax low front vowel**?", "o": ["`[ɪ]`", "`[æ]`", "`[e]`", "`[ʌ]`"], "a": 1, "e": "`[æ]` (như trong *cat*) là nguyên âm lỏng (lax), thấp, trước."},
+        {"id": "4-9", "ref": "Câu 73", "q": "Which of the following words contains a close vowel?", "o": ["Sand (`/æ/`)", "Hard (`/ɑː/`)", "Sit (`/ɪ/`)", "Hot (`/ɒ/`)"], "a": 2, "e": "`/ɪ/` trong *sit* là nguyên âm cao/khép (*close / high front vowel*). Các từ còn lại đều chứa nguyên âm mở (*open/low*)."},
+        {"id": "4-10", "ref": "Câu 74", "q": "Which of the following words contains a short vowel?", "o": ["bear (`/eə/`)", "smooth (`/uː/`) / there (`/eə/`)", "touch (`/ʌ/`)", "mere (`/ɪə/`) / bird (`/ɜː/`)"], "a": 2, "e": "*touch* (`/tʌtʃ/`) chứa nguyên âm đơn ngắn `/ʌ/`. Các phương án khác chứa nguyên âm dài hoặc nhị trùng âm."},
+        {"id": "4-11", "ref": "Câu 75.1", "q": "Which pair consists of two **front** vowels?", "o": ["`/iː/` & `/e/`", "`/ɑː/` & `/uː/`", "`/iː/` & `/ɔː/`", "`/ɜː/` & `/ʌ/`"], "a": 0, "e": "Nguyên âm trước gồm `/iː, ɪ, e, æ/`."},
+        {"id": "4-12", "ref": "Câu 75.2", "q": "Which pair consists of two **back** vowels?", "o": ["`/ɑː/` & `/uː/`", "`/iː/` & `/e/`", "`/ɜː/` & `/ʌ/`", "`/ɪ/` & `/ɔː/`"], "a": 0, "e": "Nguyên âm sau gồm `/ɑː, ɒ, ɔː, ʊ, uː/`."},
+        {"id": "4-13", "ref": "Câu 75.3", "q": "Which pair both have **spread lips** (môi dẹt)?", "o": ["`/uː/` and `/ɔː/`", "`/iː/` and `/e/`", "`/ɑː/` and `/ɜː/`", "`/ɒ/` and `/uː/`"], "a": 1, "e": "`/iː/` và `/e/` là nguyên âm trước, môi dẹt. `/uː/`, `/ɔː/`, `/ɒ/` tròn môi; `/ɑː/`, `/ɜː/` môi trung tính."},
+        {"id": "4-14", "ref": "Câu 75.4", "q": "Which pair both have **neutral lip shapes** (môi trung tính)?", "o": ["`/ɑː/` and `/ɜː/`", "`/ʊ/` and `/ɒ/`", "`/iː/` and `/e/`", "`/uː/` and `/ɔː/`"], "a": 0, "e": "`/ɑː/` và `/ɜː/` có môi trung tính. `/iː, e/` môi dẹt; `/uː, ɔː, ʊ, ɒ/` tròn môi."},
+        {"id": "4-15", "ref": "Câu 75.5", "q": "`/uː/` and `/ɑː/` are different in ____.", "o": ["voicing", "the part of the tongue that is raised", "length", "tongue height (and lip shape)"], "a": 3, "e": "`/uː/` là high back, `/ɑː/` là low back; ngoài ra còn khác hình dạng môi (tròn / trung tính). Cả hai đều dài, đều là nguyên âm sau, đều hữu thanh."},
+        {"id": "4-16", "ref": "Câu 75.6", "q": "`/iː/` and `/ɪ/` are different in ____.", "o": ["tongue height only", "length only", "quality, tongue height and length (all of the above)", "lip shape only"], "a": 2, "e": "`/iː/` (tense, dài, cao hơn) và `/ɪ/` (lax, ngắn, thấp hơn một chút) khác nhau cả về chất âm, độ cao lưỡi và độ dài."},
+        {"id": "4-17", "ref": "Câu 76 (a)", "q": "Which of the following words does NOT contain a central vowel?", "o": ["ago (`/ə/`)", "worm (`/ɜː/`)", "but (`/ʌ/`)", "hat (`/æ/`)"], "a": 3, "e": "Tiếng Anh có 3 nguyên âm giữa (*central vowels*): `/ə, ɜː, ʌ/`. Từ *hat* chứa nguyên âm trước `/æ/`."},
+        {"id": "4-18", "ref": "Câu 76 (b)", "q": "Which of the following words does NOT contain a central vowel?", "o": ["warm (`/ɔː/`)", "worm (`/ɜː/`)", "but (`/ʌ/`)", "hut (`/ʌ/`)"], "a": 0, "e": "Tiếng Anh có 3 nguyên âm giữa (*central vowels*): `/ə, ɜː, ʌ/`. Từ *warm* chứa nguyên âm sau `/ɔː/`."},
+        {"id": "4-19", "ref": "Câu 77.1", "q": "What is the vowel in **would** (`/wʊd/`)?", "o": ["`/ʌ/`", "`/uː/`", "`/ʊ/`", "`/ɒ/`"], "a": 2, "e": "*would* `/wʊd/` dùng nguyên âm ngắn `/ʊ/` (như trong *good*); chữ **l** câm."},
+        {"id": "4-20", "ref": "Câu 77.2", "q": "What is the vowel in **taught** (`/tɔːt/`)?", "o": ["`/aʊ/`", "`/ɔː/`", "`/ɒ/`", "`/ɑː/`"], "a": 1, "e": "*taught* `/tɔːt/` – cụm **augh** đọc là `/ɔː/`."},
+        {"id": "4-21", "ref": "Câu 77.3", "q": "What is the final sound in **bough** (`/baʊ/`)?", "o": ["`/aʊ/`", "`/ʌf/`", "`/əʊ/`", "`/ɒf/`"], "a": 0, "e": "*bough* `/baʊ/` – cụm **gh** là âm câm nên âm cuối là nhị trùng âm `/aʊ/`."},
+        {"id": "4-22", "ref": "Câu 78", "q": "Diphthongs ____.", "o": ["are the combinations of two long vowels", "consist of a movement or glide from one vowel to another (in which the former is much longer and stronger than the other)", "are two long vowels appearing within a syllable", "are two short vowels"], "a": 1, "e": "Nhị trùng âm (*diphthongs*) là một sự lướt (*glide*) liên tục từ vị trí nguyên âm thứ nhất sang vị trí nguyên âm thứ hai trong cùng một âm tiết, trong đó phần đầu dài và mạnh hơn phần sau."},
+        {"id": "4-23", "ref": "Câu 79", "q": "The English ____ end in `/ɪ/` (and `/ʊ/`), whereas ____ end in `/ə/`.", "o": ["closing diphthongs / centring diphthongs", "centring diphthongs / closing diphthongs", "triphthongs / syllables"], "a": 0, "e": "- **Closing diphthongs (nhị trùng âm khép)** kết thúc bằng nguyên âm khép `/ɪ/` (`eɪ, aɪ, ɔɪ`) hoặc `/ʊ/` (`əʊ, aʊ`).\n- **Centring diphthongs (nhị trùng âm hướng tâm)** kết thúc bằng âm giữa `/ə/` (`ɪə, eə, ʊə`)."},
+        {"id": "4-24", "ref": "Câu 80", "q": "Which of the following is a rising (closing) diphthong?", "o": ["`[aɪ]`", "`[aʊ]`", "`[eɪ]`", "All are correct"], "a": 3, "e": "Cả `[aɪ]`, `[aʊ]`, `[eɪ]` đều bắt đầu từ vị trí lưỡi thấp/trung bình rồi nâng cao dần lên vị trí khép (`ɪ, ʊ`), nên đều là *rising/closing diphthongs*."},
+        {"id": "4-25", "ref": "Câu 81.1", "q": "Which diphthong **begins with an open (low) vowel and glides towards a high back vowel**?", "o": ["`/əʊ/`", "`/aʊ/`", "`/ɔɪ/`", "`/aɪ/`"], "a": 1, "e": "`/aʊ/` (như trong *now*): bắt đầu từ nguyên âm thấp rồi trượt lên `/ʊ/` (cao, sau)."},
+        {"id": "4-26", "ref": "Câu 81.2", "q": "Which diphthong **begins with a mid central vowel `/ə/` and glides towards a high back vowel `/ʊ/`**?", "o": ["`/ɪə/`", "`/aʊ/`", "`/eə/`", "`/əʊ/`"], "a": 3, "e": "`/əʊ/` (như trong *go*): từ `/ə/` trượt tới `/ʊ/`."},
+        {"id": "4-27", "ref": "Câu 81.3", "q": "Which diphthong **begins with a high front vowel `/ɪ/` and glides towards a mid central vowel `/ə/`**?", "o": ["`/eə/`", "`/eɪ/`", "`/ʊə/`", "`/ɪə/`"], "a": 3, "e": "`/ɪə/` (như trong *near*) là nhị trùng âm trượt (centring) về `/ə/`."},
+        {"id": "4-28", "ref": "Câu 82.1", "q": "Choose the word whose vowel/diphthong is pronounced differently from the others.", "o": ["beer", "fear", "bear", "here"], "a": 2, "e": "*bear* `/eə/`, còn lại `/ɪə/`."},
+        {"id": "4-29", "ref": "Câu 82.2", "q": "Choose the word whose vowel/diphthong is pronounced differently from the others.", "o": ["downtown", "cowboy", "below", "brown"], "a": 2, "e": "*below* `/əʊ/`, còn lại `/aʊ/`."},
+        {"id": "4-30", "ref": "Câu 82.3", "q": "Choose the word whose vowel/diphthong is pronounced differently from the others.", "o": ["map", "and", "safe", "satisfy"], "a": 2, "e": "*safe* `/eɪ/`, còn lại `/æ/`."},
+        {"id": "4-31", "ref": "Câu 82.4", "q": "Choose the word whose vowel/diphthong is pronounced differently from the others.", "o": ["touch", "pour", "double", "country"], "a": 1, "e": "*pour* `/ɔː/`, còn lại `/ʌ/`."},
+        {"id": "4-32", "ref": "Câu 82.5", "q": "Choose the word whose vowel/diphthong is pronounced differently from the others.", "o": ["book", "food", "cool", "moon"], "a": 0, "e": "*book* `/ʊ/`, còn lại `/uː/`."},
+        {"id": "4-33", "ref": "Câu 82.6", "q": "Choose the word whose vowel/diphthong is pronounced differently from the others.", "o": ["touch", "such", "study", "sturdy"], "a": 3, "e": "*sturdy* `/ɜː/`, còn lại `/ʌ/`."},
+        {"id": "4-34", "ref": "Câu 82.7", "q": "Choose the word whose vowel/diphthong is pronounced differently from the others.", "o": ["blow", "toad", "plow", "crow"], "a": 2, "e": "*plow* `/aʊ/`, còn lại `/əʊ/`."},
+        {"id": "4-35", "ref": "Câu 83.1", "q": "`/iː/` in ____ is the SHORTEST.", "o": ["meal", "bead", "meat", "sea"], "a": 2, "e": "*meat* – `/iː/` đứng trước phụ âm vô thanh `/t/` nên bị rút ngắn (*pre-fortis clipping*). Quy tắc độ dài nguyên âm trong tiếng Anh: **âm tiết mở (dài nhất) > trước phụ âm hữu thanh > trước phụ âm vô thanh / fortis (ngắn nhất)**."},
+        {"id": "4-36", "ref": "Câu 83.2", "q": "`/iː/` in ____ is the LONGEST.", "o": ["meal", "meat", "bead", "sea"], "a": 3, "e": "*sea* – âm tiết mở, không có phụ âm chặn phía sau nên nguyên âm dài nhất. Quy tắc độ dài nguyên âm trong tiếng Anh: **âm tiết mở (dài nhất) > trước phụ âm hữu thanh > trước phụ âm vô thanh / fortis (ngắn nhất)**."},
+        {"id": "4-37", "ref": "Câu 83.3", "q": "`/ɔː/` in ____ is the LONGEST.", "o": ["thought", "fork", "port", "store"], "a": 3, "e": "*store* `/stɔː/` là âm tiết mở; các từ còn lại đều bị chặn bởi phụ âm vô thanh `/t, k/`. Quy tắc độ dài nguyên âm trong tiếng Anh: **âm tiết mở (dài nhất) > trước phụ âm hữu thanh > trước phụ âm vô thanh / fortis (ngắn nhất)**."}
+      ]},
+      {"id":5,"title":"Âm vị, Biến thể âm vị, Cặp tối thiểu & Đoạn âm","short":"Âm vị & Cặp tối thiểu","qs":[
+        {"id": "5-1", "ref": "Câu 84", "q": "In combination, a phoneme is ____.", "o": ["meaningful", "able to form a meaningful unit", "able to change the meaning", "B and C"], "a": 3, "e": "Bản thân một âm vị (*phoneme*) không mang nghĩa (loại A), nhưng khi kết hợp lại nó có khả năng tạo thành đơn vị mang nghĩa (hình vị/từ) và khi thay đổi một âm vị sẽ làm thay đổi nghĩa của từ."},
+        {"id": "5-2", "ref": "Câu 85.1", "q": "Which notation represents a **phoneme**?", "o": ["`[t̚]`", "`[tʰ]`", "`/t/`", "`[t]`"], "a": 2, "e": "Âm vị (*phoneme*) được đặt trong dấu gạch chéo `/ /`. Biến thể âm vị (*allophone*) được đặt trong ngoặc vuông `[ ]`."},
+        {"id": "5-3", "ref": "Câu 85.2", "q": "Which notation represents an **allophone**?", "o": ["`[t]`", "`/t/`", "`{t}`", "`<t>`"], "a": 0, "e": "Biến thể âm vị (*allophone*) viết trong ngoặc vuông `[ ]`. `/ /` là âm vị, `< >` là chữ cái (grapheme), `{ }` là hình vị (morpheme)."},
+        {"id": "5-4", "ref": "Câu 86", "q": "When two or more sounds never occur in the same phonemic context or environment (complementary distribution), they are said to be ____.", "o": ["allophones of a phoneme", "in free variation", "different phonemes", "identical segments"], "a": 0, "e": "Khi hai hay nhiều âm ở thế **phân bố bổ sung (complementary distribution)** — không bao giờ xuất hiện trong cùng một bối cảnh ngữ âm — chúng là các **biến thể âm vị (allophones)** của cùng một âm vị (ví dụ: `[tʰ]` ở đầu âm tiết nhấn, `[t]` sau `/s/`)."},
+        {"id": "5-5", "ref": "Câu 87", "q": "`[tʰ]` and `[t°]` (or `[pʰ]` and `[p°]`) are called the ____ of the phoneme `/t/` (or `/p/`).", "o": ["homophones", "allophones", "transcriptions", "minimal pairs"], "a": 1, "e": "`[tʰ]` (bật hơi) và `[t°]` (không bật hơi) là các cách hiện thực hóa khác nhau của cùng một âm vị `/t/` -> gọi là **allophones**."},
+        {"id": "5-6", "ref": "Câu 88", "q": "An allophone of a phoneme is another pronunciation of that phoneme which does not cause a difference in ____.", "o": ["meaning", "position", "separation", "all of the above"], "a": 0, "e": "Thay thế một allophone bằng một allophone khác của cùng một âm vị chỉ làm từ nghe lạ tai hơn, **không làm thay đổi nghĩa của từ (meaning)**."},
+        {"id": "5-7", "ref": "Câu 89", "q": "Which of the following statements is INCORRECT?", "o": ["An allophone is a predictable phonetic variant of a phoneme.", "An allophone is an abstract unit.", "An allophone is a phonetic realisation or variant of a phoneme.", "An allophone is uttered in speech."], "a": 1, "e": "**Phoneme (Âm vị)** mới là đơn vị trừu tượng (*abstract unit*) trong tâm trí người nói. **Allophone** là đơn vị cụ thể, được phát âm thực tế trong lời nói (*uttered in speech*)."},
+        {"id": "5-8", "ref": "Câu 90", "q": "The different realizations or pronunciations of the same phoneme AT THE SAME POSITION are called ____.", "o": ["homophones", "allophones", "free variations", "B and C"], "a": 2, "e": "Nếu hai cách phát âm khác nhau của cùng một âm vị xảy ra ở **cùng một vị trí ngữ âm** mà không làm đổi nghĩa (ví dụ: `/t/` cuối từ *cat* có thể đọc bật hơi hoặc không bật hơi) thì gọi là **biến thể tự do (free variation)**."},
+        {"id": "5-9", "ref": "Câu 91.1", "q": "When a feature is predictable by phonological rules, it is ____ (NOT a phonemic feature).", "o": ["a phonemic feature", "a suprasegmental feature", "a redundant (non-distinctive) feature", "a distinctive feature"], "a": 2, "e": "Ví dụ: độ bật hơi `[+aspirated]` trong tiếng Anh dự đoán được bằng quy tắc (đầu âm tiết nhấn) nên là nét dư thừa (*redundant / non-distinctive*)."},
+        {"id": "5-10", "ref": "Câu 91.2", "q": "When a feature value is unpredictable by a general rule, it is ____.", "o": ["a redundant feature", "a distinctive (phonemic) feature", "a non-distinctive feature", "an allophonic feature"], "a": 1, "e": "Tính hữu thanh `[±voiced]` giúp phân biệt *pin* và *bin* và không dự đoán được bằng vị trí → là nét khu biệt (*distinctive feature*)."},
+        {"id": "5-11", "ref": "Câu 92", "q": "A minimal pair is ____.", "o": ["a pair of words of the same pronunciation", "two allophones of the same phoneme", "a pair of words which differ from each other by only one phoneme at the same position (and have different meanings)", "a pair of words that has the same meaning"], "a": 2, "e": "Định nghĩa chuẩn của **Cặp tối thiểu (Minimal pair)**: Hai từ khác nghĩa nhau, có cùng số lượng âm vị và chỉ khác nhau đúng **một âm vị ở cùng một vị trí** (ví dụ: *Bean - Dean*, *Pot - Pet*, *Light - Kite*)."},
+        {"id": "5-12", "ref": "Câu 93", "q": "Which of the following statements about minimal pairs is INCORRECT?", "o": ["A minimal pair consists of two forms with distinct meanings that differ only by one segment in the same position of each form.", "Minimal pair test is a basic test for deciding which sounds are the allophones of the phoneme.", "Minimal pairs consist of forms that are placed along the horizontal axis with respect to their place of articulation and the vertical axis to their manner of articulation.", "Minimal pairs help us establish which sounds contrast in a language."], "a": 2, "e": "Câu C miêu tả **Bảng phụ âm (Consonant Chart)** chứ hoàn toàn không phải định nghĩa của cặp tối thiểu! *(Lưu ý thêm: Câu B cũng có điểm chưa chuẩn vì minimal pair test dùng để xác định các phonemes, nhưng C là câu sai hoàn toàn về bản chất).*"},
+        {"id": "5-13", "ref": "Câu 94", "q": "Which of the following is closest to the minimal pair?", "o": ["`[fæt]` - `[hɪt]` (*fat - hit*)", "`[fæt]` - `[væt]` (*fat - vat*)", "`[fæt]` - `[kæt]` (*fat - cat*)", "`[fæt]` - `[kɪt]` (*fat - kit*)"], "a": 1, "e": "Cả B và C đều là cặp tối thiểu, nhưng trong B (`[f]` và `[v]`), hai âm chỉ khác nhau đúng **1 nét khu biệt duy nhất (voicing)** trong khi cùng vị trí (labiodental) và phương thức (fricative), nên là cặp gần nhau nhất (*closest*)."},
+        {"id": "5-14", "ref": "Câu 95.1", "q": "Which word does NOT form a minimal pair with **night** (`/naɪt/`)?", "o": ["Height", "Kite", "Light", "Five"], "a": 3, "e": "*five* `/faɪv/` khác *night* ở 2 âm vị (phụ âm đầu và phụ âm cuối) nên không tạo thành cặp tối thiểu. *height, kite, light* chỉ khác đúng 1 âm."},
+        {"id": "5-15", "ref": "Câu 95.2", "q": "Which word does NOT form a minimal pair with **hear** (`/hɪə/`)?", "o": ["fear", "hair", "dear", "really"], "a": 3, "e": "*really* `/ˈrɪəli/` khác hoàn toàn về cấu trúc nên không tạo cặp tối thiểu. *fear* `/fɪə/`, *dear* `/dɪə/`, *hair* `/heə/` chỉ khác 1 âm so với `/hɪə/`. (Phương án B của đề gốc được thay để chỉ còn một đáp án đúng.)"},
+        {"id": "5-16", "ref": "Câu 95.3", "q": "Which word does NOT form a minimal pair with **ban** (`/bæn/`)?", "o": ["can", "bat", "hat", "Ben"], "a": 2, "e": "*hat* `/hæt/` khác *ban* `/bæn/` ở cả phụ âm đầu lẫn phụ âm cuối (2 âm vị). *can* `/kæn/`, *bat* `/bæt/`, *Ben* `/ben/` chỉ khác 1 âm. (Đề gốc in lặp phương án nhiễu nên đã được chỉnh lại.)"},
+        {"id": "5-17", "ref": "Câu 95.4", "q": "\"Light\" (`/laɪt/`) and \"kite\" (`/kaɪt/`) are a minimal pair.", "o": ["True", "False"], "a": 0, "e": "Hai từ chỉ khác nhau đúng một âm vị ở cùng vị trí (`/l/` – `/k/`), còn lại giống hệt nhau → **True**."},
+        {"id": "5-18", "ref": "Câu 96.1", "q": "How many segments are there in **chocolate** `['tʃɒkəlɪt]`?", "o": ["6", "7", "8", "9"], "a": 1, "e": "`tʃ, ɒ, k, ə, l, ɪ, t` = 7. Đếm theo **đoạn âm / âm vị**: âm tắc-xát (`tʃ`, `dʒ`) và nhị trùng âm (`aɪ`, `eɪ`…) mỗi loại tính là **1** đơn vị; chữ câm không tính."},
+        {"id": "5-19", "ref": "Câu 96.2", "q": "How many segments are there in **psychology** `/saɪˈkɒlədʒi/`?", "o": ["7", "8", "9", "10"], "a": 1, "e": "`s, aɪ, k, ɒ, l, ə, dʒ, i` = 8 (chữ `p` câm). Đếm theo **đoạn âm / âm vị**: âm tắc-xát (`tʃ`, `dʒ`) và nhị trùng âm (`aɪ`, `eɪ`…) mỗi loại tính là **1** đơn vị; chữ câm không tính."},
+        {"id": "5-20", "ref": "Câu 96.3", "q": "How many segments are there in **artificial** `[ɑːtɪ'fɪʃəl]`?", "o": ["6", "7", "8", "9"], "a": 2, "e": "`ɑː, t, ɪ, f, ɪ, ʃ, ə, l` = 8. Đếm theo **đoạn âm / âm vị**: âm tắc-xát (`tʃ`, `dʒ`) và nhị trùng âm (`aɪ`, `eɪ`…) mỗi loại tính là **1** đơn vị; chữ câm không tính."},
+        {"id": "5-21", "ref": "Câu 96.4", "q": "How many phonemes are there in **would** `/wʊd/`?", "o": ["2", "3", "4", "5"], "a": 1, "e": "`w, ʊ, d` = 3 (chữ `l` câm)."},
+        {"id": "5-22", "ref": "Câu 96.5", "q": "How many phonemes are there in **clean** `/kliːn/`?", "o": ["3", "4", "5", "6"], "a": 1, "e": "`k, l, iː, n` = 4."},
+        {"id": "5-23", "ref": "Câu 97.1", "q": "Which is the correct phonetic transcription of **singing**?", "o": ["`['sɪnɪŋ]`", "`['sɪŋɪŋ]`", "`['sɪŋɪn]`", "`['sɪŋɡɪŋ]`"], "a": 1, "e": "Không phát âm âm `/ɡ/` sau `/ŋ/` trong *singing*."},
+        {"id": "5-24", "ref": "Câu 97.2", "q": "Which is the correct phonetic (narrow) transcription of **tank**?", "o": ["`['tʰæŋɡ]`", "`['tæŋk]`", "`['tʰæŋk]`", "`['tʰænk]`"], "a": 2, "e": "`/t/` đầu âm tiết nhấn bị bật hơi `[tʰ]`; `/n/` đứng trước `/k/` bị đồng hóa thành `[ŋ]`."}
+      ]},
+      {"id":6,"title":"Cấu trúc âm tiết (Syllable Structure)","short":"Cấu trúc âm tiết","qs":[
+        {"id": "6-1", "ref": "Câu 98", "q": "In English, a syllable is generally NOT formed by ____.", "o": ["A vowel", "One vowel and one consonant", "One vowel and two consonants", "Two stops"], "a": 3, "e": "Một âm tiết tiếng Anh bắt buộc phải có phần đỉnh (*nucleus/peak*), thường là nguyên âm (hoặc phụ âm có tính âm tiết). Hai âm tắc (*two stops* như `/pt/`) không bao giờ tự tạo thành một âm tiết."},
+        {"id": "6-2", "ref": "Câu 99.1", "q": "A syllable in English is identified by ____.", "o": ["stress", "an onset", "a vowel (or a diphthong)", "a consonant"], "a": 2, "e": "Số lượng âm tiết trong một từ tương ứng với số lượng đỉnh âm tiết (*nucleus*), thường là nguyên âm."},
+        {"id": "6-3", "ref": "Câu 99.2", "q": "____ is the essential element in an English syllable.", "o": ["The coda", "The nucleus (peak)", "The onset", "The margin"], "a": 1, "e": "Nhân âm tiết (*nucleus / peak*) là thành phần bắt buộc; onset và coda là tùy chọn."},
+        {"id": "6-4", "ref": "Câu 100", "q": "The PEAK (NUCLEUS) of an English syllable should always be a vowel, a diphthong, or a(n) ____.", "o": ["semi-vowel", "approximant", "consonant", "syllabic consonant"], "a": 3, "e": "Đỉnh của một âm tiết tiếng Anh có thể là nguyên âm đơn, nhị trùng âm, hoặc một **phụ âm có tính âm tiết (syllabic consonant)** như `[n̩, l̩, m̩]` trong các âm tiết yếu (ví dụ: *button, bottle*). *(Lưu ý: Với **âm tiết có trọng âm - stressed syllable**, peak chỉ có thể là vowel hoặc diphthong).*"},
+        {"id": "6-5", "ref": "Câu 101.1", "q": "The consonants preceding the PEAK of a syllable are called the ____.", "o": ["rhyme", "onset", "nucleus", "coda"], "a": 1, "e": "**Onset**: phụ âm đứng trước đỉnh âm tiết."},
+        {"id": "6-6", "ref": "Câu 101.2", "q": "The consonants following the NUCLEUS of a syllable are called the ____.", "o": ["rhyme", "peak", "onset", "coda"], "a": 3, "e": "**Coda**: phụ âm đứng sau đỉnh âm tiết."},
+        {"id": "6-7", "ref": "Câu 101.3", "q": "The core of a syllable, consisting of a nucleus and a coda, is called the ____.", "o": ["margin", "peak", "onset", "rhyme"], "a": 3, "e": "**Rhyme (vần)** = nucleus + coda."},
+        {"id": "6-8", "ref": "Câu 102.1", "q": "The shortest (minimum) English syllable consists of ____.", "o": ["VC", "CV", "C", "V (a single vowel, e.g. *are* `/ɑː/`, *eye* `/aɪ/`)"], "a": 3, "e": "Âm tiết tối thiểu chỉ cần một nhân âm tiết (nguyên âm)."},
+        {"id": "6-9", "ref": "Câu 102.2", "q": "The maximum number of consonants in the ONSET of an English syllable is ____.", "o": ["1", "2", "3", "4"], "a": 2, "e": "Tối đa **3** phụ âm đầu (`CCC`), ví dụ *spring, street*."},
+        {"id": "6-10", "ref": "Câu 102.3", "q": "The longest syllable structure in English is ____.", "o": ["`CCVCC`", "`CCCVCC`", "`CCCVCCCC`", "`CCCCVCCCC`"], "a": 2, "e": "Tối đa 3 phụ âm đầu và 4 phụ âm cuối: `CCCVCCCC`. Ví dụ: *prompts* `CCCVCCC`, *twelfths* `CCVCCCC`."},
+        {"id": "6-11", "ref": "Câu 103", "q": "Which of the following is NOT TRUE about syllable structure?", "o": ["A minimum syllable would be a single vowel and a coda.", "Some syllables may have no onset but have a coda.", "Some syllables have an onset.", "Some syllables have an onset and a coda."], "a": 0, "e": "Âm tiết tối thiểu (*minimum syllable*) chỉ cần **một nguyên âm duy nhất (V)**, không cần onset và không cần coda."},
+        {"id": "6-12", "ref": "Câu 104", "q": "A syllabic consonant stands as the centre of a weak syllable instead of a vowel.", "o": ["True", "False"], "a": 0, "e": "Phụ âm có tính âm tiết (*syllabic consonant*) thay cho nguyên âm làm trung tâm của một âm tiết không nhấn (*weak syllable*), ví dụ: *table* `[ˈteɪbl̩]`, *garden* `[ˈɡɑːdn̩]`."},
+        {"id": "6-13", "ref": "Câu 105.1", "q": "What happens to the nasal `[n]` in `['ɡɑːdn]` (garden)?", "o": ["`[n]` becomes syllabic after the voiced stop `[d]`", "`[n]` is devoiced after `[d]`", "`[n]` becomes velarized before `[d]`", "`[n]` is deleted after `[d]`"], "a": 0, "e": "Sau âm tắc `[d]`, âm mũi `[n]` có thể tự đảm nhiệm vai trò âm tiết: `[ˈɡɑːdn̩]`."},
+        {"id": "6-14", "ref": "Câu 105.2", "q": "What happens to the lateral `[l]` in `['æŋkl]` (ankle)?", "o": ["`[l]` is nasalized after `[ŋ]`", "`[l]` becomes syllabic after the stop `[k]`", "`[l]` is a clear `[l]` after `[k]`", "`[l]` is elided after `[k]`"], "a": 1, "e": "Sau âm tắc `[k]`, `[l]` trở thành âm tiết: `[ˈæŋkl̩]`."},
+        {"id": "6-15", "ref": "Câu 105.3", "q": "The sound `/l/` in **table** and **final** is ____.", "o": ["devoiced", "syllabic", "not syllabic", "elided"], "a": 1, "e": "Trong *table* `[ˈteɪbl̩]` và *final* `[ˈfaɪnl̩]`, `/l/` làm nhân âm tiết yếu (và cũng là dark `[ɫ]`)."}
+      ]},
+      {"id":7,"title":"Các quá trình ngữ âm & Lời nói liên kết (Connected Speech)","short":"Lời nói liên kết","qs":[
+        {"id": "7-1", "ref": "Câu 106.1", "q": "In English, voiceless plosives `/p, t, k/` are ____ when occurring at the beginning of a word or a stressed syllable.", "o": ["glottalized", "aspirated", "voiced", "unaspirated"], "a": 1, "e": "Ở đầu từ hoặc đầu âm tiết có trọng âm, `/p, t, k/` bị bật hơi: `[pʰ, tʰ, kʰ]`."},
+        {"id": "7-2", "ref": "Câu 106.2", "q": "The most important difference between initial voiceless plosives and voiced plosives is the ____.", "o": ["aspiration", "place of articulation", "vowel length", "nasality"], "a": 0, "e": "Ở vị trí đầu, `/p, t, k/` bật hơi còn `/b, d, ɡ/` thì không → **aspiration** là khác biệt quan trọng nhất."},
+        {"id": "7-3", "ref": "Câu 106.3", "q": "Voiceless stops are aspirated after the sound `/s/` (e.g. *spin, star, sky*).", "o": ["True", "False"], "a": 1, "e": "**False.** Khi đứng **sau** `/s/` như *spin, star, sky*, chúng mất bật hơi (*unaspirated*)."},
+        {"id": "7-4", "ref": "Câu 106.4", "q": "Which statement is NOT TRUE?", "o": ["Voiceless plosives at the initial position of a word are always aspirated.", "Voiceless plosives in a stressed syllable are aspirated.", "Voiceless plosives after `/s/` (spin, star, sky) are unaspirated.", "Aspiration is the most important difference between initial `/p, t, k/` and `/b, d, ɡ/`."], "a": 0, "e": "Phát biểu A sai vì thiếu điều kiện *in a stressed syllable*: ví dụ `/p/` trong *potato* `/pəˈteɪtəʊ/` đứng đầu từ nhưng âm tiết không nhấn nên không bật hơi mạnh. (Các phương án nhiễu được soạn lại từ nội dung đề gốc.)"},
+        {"id": "7-5", "ref": "Câu 107.1", "q": "`/l/` occurring BEFORE a vowel or diphthong (e.g. *like, leaf*) is ____.", "o": ["dark `/l/` (`[ɫ]`)", "clear `/l/` (`[l]`)", "devoiced `/l/` (`[l̥]`)", "syllabic `/l/` (`[l̩]`)"], "a": 1, "e": "`/l/` đứng trước nguyên âm → **clear** `[l]`."},
+        {"id": "7-6", "ref": "Câu 107.2", "q": "`/l/` occurring AFTER a vowel or diphthong (e.g. *feel, milk*) is ____.", "o": ["nasalized `/l/`", "clear `/l/` (`[l]`)", "devoiced `/l/` (`[l̥]`)", "dark `/l/` (`[ɫ]`)"], "a": 3, "e": "`/l/` đứng sau nguyên âm → **dark** `[ɫ]`."},
+        {"id": "7-7", "ref": "Câu 107.3", "q": "`/l/` following a fortis plosive `/p, t, k/` (e.g. *please, clean*) is ____.", "o": ["clear (`[l]`)", "dark (`[ɫ]`)", "syllabic (`[l̩]`)", "devoiced (`[l̥]`)"], "a": 3, "e": "Sau `/p, t, k/` vô thanh ở đầu âm tiết, `/l/` bị vô thanh hóa **`[l̥]`**."},
+        {"id": "7-8", "ref": "Câu 108.1", "q": "Vowels or diphthongs occurring before final nasal consonants `/m, n, ŋ/` are ____.", "o": ["devoiced", "labialized", "lengthened", "nasalized"], "a": 3, "e": "Ngạc mềm hạ xuống sớm để chuẩn bị cho âm mũi nên nguyên âm đứng trước bị **mũi hóa**."},
+        {"id": "7-9", "ref": "Câu 108.2", "q": "Voiceless (fortis) consonants at the final position often ____ the preceding vowel or diphthong.", "o": ["lengthen", "shorten", "nasalize", "devoice"], "a": 1, "e": "Phụ âm vô thanh (fortis) cuối từ làm **rút ngắn** nguyên âm đứng trước (*pre-fortis clipping*)."},
+        {"id": "7-10", "ref": "Câu 109.1", "q": "In *My grandfather has a dog* `[dɒɡ]`, what may happen to the final sound?", "o": ["`[ɡ]` is deleted", "`[ɡ]` may be devoiced at the end of the word", "`[ɡ]` becomes aspirated `[ɡʰ]`", "`[ɡ]` becomes a nasal `[ŋ]`"], "a": 1, "e": "Ở cuối từ, phụ âm hữu thanh thường bị vô thanh hóa nhẹ: `[dɒɡ̊]`."},
+        {"id": "7-11", "ref": "Câu 109.2", "q": "The final sound (`/d/`) in **word** is ____.", "o": ["voiced phonemically, but aspirated `[dʰ]` at the end of the word", "voiced phonemically, but often slightly devoiced `[d̥]` in speech", "voiced and always fully voiced in every context", "voiceless phonemically, so it is always `[t]`"], "a": 1, "e": "Về mặt âm vị `/d/` là hữu thanh, nhưng về mặt ngữ âm ở cuối từ thường bị vô thanh hóa nhẹ thành `[d̥]`."},
+        {"id": "7-12", "ref": "Câu 110", "q": "What happens to `[t]` in `['sætədeɪ]` (Saturday) and `['lɪtəl]` (little) in American English?", "o": ["`[t]` becomes a voiceless fricative `[θ]`", "`[t]` becomes aspirated `[tʰ]` between two vowels", "`[t]` may become a voiced flap `[ɾ]` between a stressed vowel and an unstressed vowel", "`[t]` is deleted between two vowels"], "a": 2, "e": "Trong tiếng Anh-Mỹ, `/t/` (và `/d/`) đứng giữa hai nguyên âm, nguyên âm trước có trọng âm và nguyên âm sau không có trọng âm, sẽ biến thành **âm vỗ hữu thanh** `[ɾ]` (*flapping*)."},
+        {"id": "7-13", "ref": "Câu 111", "q": "Which of the following statements is INCORRECT about Progressive assimilation?", "o": ["The change of a segment is brought about by the preceding segment.", "A sound copies one or more phonetic features from the following sound.", "The sound becomes more like the preceding sound.", "A sound spreads one or more phonetic features to the following sound."], "a": 1, "e": "**Đồng hóa xuôi (progressive):** âm đứng **trước** tác động làm biến đổi âm đứng **sau** (A, C, D đúng). Mô tả ở B (âm sau ảnh hưởng âm trước) là **đồng hóa ngược (regressive)**."},
+        {"id": "7-14", "ref": "Câu 112.1", "q": "In `[eɪt jɪəz]` (eight years) and `[ðæt jɪə]` (that year), what happens to `[t]`?", "o": ["`[t]` is palatalized before the palatal `[j]`", "`[t]` is velarized before `[j]`", "`[t]` is labialized before `[j]`", "`[t]` is elided before `[j]`"], "a": 0, "e": "`[t]` bị kéo về phía ngạc cứng (**ngạc hóa**) do ảnh hưởng của âm ngạc `[j]` đứng sau."},
+        {"id": "7-15", "ref": "Câu 112.2", "q": "In `[əd'maɪə]` (admire), what happens to `[d]`?", "o": ["`[d]` may be palatalized before `[m]`", "`[d]` may be velarized before `[m]`", "`[d]` may be labialised before the bilabial `[m]`", "`[d]` may be devoiced before `[m]`"], "a": 2, "e": "`[d]` bị ảnh hưởng bởi âm môi `[m]` đứng sau nên **môi hóa**."},
+        {"id": "7-16", "ref": "Câu 112.3", "q": "In `['let mi: du: ɪt]` (let me do it), what happens to `[t]`?", "o": ["`[t]` is elided before `[m]`", "`[t]` is palatalized before `[m]`", "`[t]` is labialized before the bilabial `[m]`", "`[t]` is velarized before `[m]`"], "a": 2, "e": "`[t]` bị **môi hóa** do `[m]` (âm môi) đứng sau."},
+        {"id": "7-17", "ref": "Câu 112.4", "q": "In `['fæt 'ɡɜːl]` (fat girl), what happens to `[t]`?", "o": ["`[t]` may be velarized before the velar `[ɡ]`", "`[t]` may be palatalized before `[ɡ]`", "`[t]` may be dentalized before `[ɡ]`", "`[t]` may be labialized before `[ɡ]`"], "a": 0, "e": "`[t]` bị **ngạc mềm hóa** (velarization) do `[ɡ]` (âm velar) đứng sau."},
+        {"id": "7-18", "ref": "Câu 112.5", "q": "`/n/` occurring before `/k, ɡ/` (e.g. *anxious* `/ˈæŋkʃəs/`) is an example of ____.", "o": ["regressive assimilation of place of articulation", "regressive assimilation of voice", "progressive assimilation of place of articulation", "mutual (coalescent) assimilation"], "a": 0, "e": "Âm sau `/k/` (velar) kéo `/n/` từ alveolar thành velar `/ŋ/` → đồng hóa **ngược** về **vị trí cấu âm**."},
+        {"id": "7-19", "ref": "Câu 112.6", "q": "In **read this** (`/riːd ðɪs/`), the change of `/d/` into a dental `[d̪]` is an example of ____.", "o": ["regressive assimilation of voice", "progressive assimilation of place", "regressive assimilation of place", "mutual assimilation of manner and place"], "a": 2, "e": "`/d/` bị âm sau `/ð/` (răng) kéo thành dental `[d̪]` → đồng hóa **ngược** về vị trí."},
+        {"id": "7-20", "ref": "Câu 112.7", "q": "The `s` of **pens** (`/penz/`) and **springs** (`/sprɪŋz/`) is pronounced `/z/`. This is ____.", "o": ["regressive assimilation of place", "progressive assimilation of voice", "regressive assimilation of voice", "mutual (coalescent) assimilation"], "a": 1, "e": "Phụ âm hữu thanh `/n, ŋ/` đứng trước làm hậu tố `s` bị hữu thanh hóa thành `/z/` → đồng hóa **xuôi** về tính hữu thanh."},
+        {"id": "7-21", "ref": "Câu 112.8", "q": "**factual** (`['fæktʃuːəl]`), **hit you** (`/hɪtʃuː/`) and **education** (`/ˌedʒuˈkeɪʃn/`) are examples of ____.", "o": ["progressive assimilation", "elision", "mutual (coalescent) assimilation", "regressive assimilation of place only"], "a": 2, "e": "Hai âm kề nhau hòa nhập thành một âm mới: `/t/ + /j/ → /tʃ/`, `/d/ + /j/ → /dʒ/` (thay đổi cả vị trí và phương thức, có thể cả tính hữu thanh)."},
+        {"id": "7-22", "ref": "Câu 113.1", "q": "In natural connected speech, *today* is pronounced `/tˈdeɪ/` and *tomato* `/tˈmɑːtəʊ/`. This process is called ____.", "o": ["Elision", "Assimilation", "Dissimilation", "Liaison (linking)"], "a": 0, "e": "**Elision** (lược âm): nguyên âm yếu `/ə/` không nhấn bị lược bỏ."},
+        {"id": "7-23", "ref": "Câu 113.2", "q": "In natural connected speech, *texts* is pronounced `/teks/` (the `/t/` is dropped). This process is called ____.", "o": ["Elision", "Assimilation", "Dissimilation", "Liaison (linking)"], "a": 0, "e": "**Elision**: một phụ âm trong cụm phụ âm cuối bị lược bỏ."},
+        {"id": "7-24", "ref": "Câu 113.3", "q": "*diphthong* pronounced as `/ˈdɪpθɒŋ/` (from `/ˈdɪfθɒŋ/`) is an example of ____.", "o": ["Elision", "Assimilation", "Dissimilation", "Liaison (linking)"], "a": 2, "e": "**Dissimilation** (dị hóa): âm xát `/f/` biến thành âm tắc `/p/` để tránh phát âm hai âm xát liên tiếp `/fθ/`."}
+      ]},
+      {"id":8,"title":"Trọng âm, Dạng mạnh/yếu & Ngữ điệu","short":"Trọng âm & Ngữ điệu","qs":[
+        {"id": "8-1", "ref": "Câu 114.1", "q": "The prominence of a stressed syllable is made up by length, pitch, quality and ____.", "o": ["tempo", "juncture", "loudness", "rhythm"], "a": 2, "e": "4 yếu tố tạo nên sự nổi bật của âm tiết có trọng âm: **length** (độ dài), **pitch** (cao độ), **quality** (chất âm) và **loudness** (độ to)."},
+        {"id": "8-2", "ref": "Câu 114.2", "q": "By nature, a stressed syllable is louder, higher, longer and ____.", "o": ["clearer", "softer", "faster", "weaker"], "a": 0, "e": "Âm tiết có trọng âm: to hơn, cao hơn, dài hơn và **rõ ràng hơn** (*clearer*)."},
+        {"id": "8-3", "ref": "Câu 115.1", "q": "Which is the correct stress pattern of the compound noun **grasshopper**?", "o": ["`[ɡrɑːs'hɒpə]`", "`['ɡrɑːshɒpə]`", "`[ɡrɑː'shɒpə]`", "`[ɡrɑːshɒ'pə]`"], "a": 1, "e": "Danh từ ghép: trọng âm chính rơi vào thành tố thứ nhất."},
+        {"id": "8-4", "ref": "Câu 115.2", "q": "Which is the stress pattern of the compound word **greenhouse** (nhà kính)?", "o": ["`['ɡriːnhaʊs]`", "`[ɡriːn 'haʊs]`"], "a": 0, "e": "Danh từ ghép *greenhouse* (nhà kính): `['ɡriːnhaʊs]`, trọng âm ở thành tố đầu. Cụm danh từ *a green house* (ngôi nhà màu xanh) mới là `[ɡriːn 'haʊs]`."},
+        {"id": "8-5", "ref": "Câu 115.3", "q": "The stress is placed on the last syllable in words ending in ____.", "o": ["`-ly`", "`-er`", "`-ing`", "`-ee`"], "a": 3, "e": "Ví dụ: *employ'ee, train'ee*."},
+        {"id": "8-6", "ref": "Câu 115.4", "q": "Which word differs from the others in the position of primary stress?", "o": ["popu'larity", "la'boratory", "poli'tician", "docu'mentary"], "a": 1, "e": "*la'boratory* nhấn âm tiết 2 (BrE) / *'laboratory* âm tiết 1 (AmE); ba từ còn lại nhấn âm tiết thứ 3."},
+        {"id": "8-7", "ref": "Câu 115.5", "q": "Which word differs from the others in the position of primary stress?", "o": ["'advertise", "ad'vantage", "ad'venture", "ad'verbial"], "a": 0, "e": "*'advertise* nhấn âm tiết 1; ba từ còn lại nhấn âm tiết 2."},
+        {"id": "8-8", "ref": "Câu 115.6", "q": "Which word differs from the others in the position of primary stress?", "o": ["'organism", "'intellect", "'alkali", "inco'rrect"], "a": 3, "e": "*inco'rrect* nhấn âm tiết 3; ba từ còn lại nhấn âm tiết 1."},
+        {"id": "8-9", "ref": "Câu 116.1", "q": "When not emphasized, most ____ words are pronounced with a weak form.", "o": ["lexical", "grammatical (functional)", "compound", "content"], "a": 1, "e": "Từ chức năng (mạo từ, giới từ, trợ động từ, liên từ, đại từ) thường dùng dạng yếu khi không nhấn."},
+        {"id": "8-10", "ref": "Câu 116.2", "q": "Auxiliaries are in the STRONG form in ____.", "o": ["unstressed position", "medial position", "initial position", "final position (e.g. *Yes, I can* `/kæn/`)"], "a": 3, "e": "Trợ động từ đứng cuối câu dùng dạng mạnh."},
+        {"id": "8-11", "ref": "Câu 116.3", "q": "Auxiliaries are in the WEAK form in ____.", "o": ["medial position (e.g. *I can swim* `/kən/`)", "negative forms", "contrastive context", "final position"], "a": 0, "e": "Trợ động từ đứng giữa câu, không nhấn dùng dạng yếu."},
+        {"id": "8-12", "ref": "Câu 116.4", "q": "The underlined word in \"You **must** study hard to pass the exam\" is pronounced in the ____.", "o": ["weak form", "strong form", "contracted form", "elided form"], "a": 0, "e": "Dạng yếu `/məst/` – đứng ở vị trí giữa câu, không nhấn mạnh."},
+        {"id": "8-13", "ref": "Câu 116.5", "q": "The underlined word in \"You **mustn't** put 'and' at the end of a sentence\" is pronounced in the ____.", "o": ["weak form", "strong form", "contracted form", "elided form"], "a": 1, "e": "Trợ động từ ở dạng phủ định luôn dùng **dạng mạnh**."},
+        {"id": "8-14", "ref": "Câu 116.6", "q": "The underlined word in \"You mustn't put '**and**' at the end of a sentence\" is pronounced in the ____.", "o": ["weak form", "strong form", "contracted form", "elided form"], "a": 1, "e": "Khi trích dẫn/nhắc trực tiếp đến bản thân từ đó (*citation form*) luôn dùng **dạng mạnh** `/ænd/`."},
+        {"id": "8-15", "ref": "Câu 116.7", "q": "The underlined word in \"Last night, I went out with **him** not with **her**\" is pronounced in the ____.", "o": ["weak form", "strong form", "contracted form", "elided form"], "a": 1, "e": "Dùng để nhấn mạnh đối lập (*contrastive stress*) nên dùng **dạng mạnh**."},
+        {"id": "8-16", "ref": "Câu 116.8", "q": "How is *and* pronounced in \"Head **and** shoulder!\"?", "o": ["`/ænd/`", "`/ən/`", "`/ɑːnd/`", "`/end/`"], "a": 1, "e": "Dạng yếu phổ biến nhất trong cụm từ cố định."},
+        {"id": "8-17", "ref": "Câu 116.9", "q": "Which statement is NOT TRUE?", "o": ["In a sentence, functional words are weak.", "In a sentence, usually lexical words are stressed.", "When being in weak form, the vowel is usually pronounced as `/ə/`.", "When emphasized, weak form becomes strong form."], "a": 0, "e": "A sai vì mang tính tuyệt đối; thực tế từ chức năng dùng **strong form** khi ở cuối câu, ở dạng phủ định hoặc khi nhấn mạnh."},
+        {"id": "8-18", "ref": "Câu 117.1", "q": "Which tone is used to convey **finality** (sự kết thúc, chắc chắn)?", "o": ["Fall", "Rise", "Fall-rise", "Rise-fall"], "a": 0, "e": "**Fall** (ngữ điệu xuống)."},
+        {"id": "8-19", "ref": "Câu 117.2", "q": "Which tone is used to convey **strong feeling** or **strong disapproval**?", "o": ["Fall", "Rise", "Fall-rise", "Rise-fall"], "a": 3, "e": "**Rise-fall** (lên-xuống): cảm xúc mạnh hoặc phản đối gay gắt."},
+        {"id": "8-20", "ref": "Câu 117.3", "q": "Which tone is used to convey **doubt** (nghi ngờ, ngập ngừng, có ẩn ý)?", "o": ["Fall", "Rise", "Fall-rise", "Rise-fall"], "a": 2, "e": "**Fall-rise** (xuống-lên)."},
+        {"id": "8-21", "ref": "Câu 117.4", "q": "Which tone is used to convey that the speaker is **interested** (khuyến khích đối phương nói tiếp)?", "o": ["Fall", "Rise", "Fall-rise", "Rise-fall"], "a": 1, "e": "**Rise** (ngữ điệu lên)."},
+        {"id": "8-22", "ref": "Câu 118.1", "q": "Which sentence has the intonation pattern `2 3 1 ↓` (lên cao ở âm tiết nhấn rồi xuống thấp hết cỡ)?", "o": ["Before you go,", "You are my student?", "Close the window, please.", "Close the window."], "a": 3, "e": "Câu mệnh lệnh ngắn, kết thúc bằng ngữ điệu xuống."},
+        {"id": "8-23", "ref": "Câu 118.2", "q": "Which sentence has the intonation pattern `2 3 1 | 2 ↑`?", "o": ["Close the window.", "Before you go,", "Close the window, please.", "You are my student?"], "a": 2, "e": "Câu mệnh lệnh xuống giọng rồi kèm từ lịch sự *please* lên giọng nhẹ."},
+        {"id": "8-24", "ref": "Câu 118.3", "q": "Which expression has the intonation contour `2 3 2` (lửng, chưa kết thúc câu)?", "o": ["Close the window, please.", "You are my student?", "Close the window.", "Before you go,"], "a": 3, "e": "Mệnh đề trạng ngữ đứng đầu câu, chưa kết thúc ý."},
+        {"id": "8-25", "ref": "Câu 118.4", "q": "The rising intonation is expressed in ____.", "o": ["\"Before you go,\"", "\"Close the window.\"", "\"Close the window, please.\"", "\"You are my student?\""], "a": 3, "e": "Câu hỏi Yes/No ở dạng trần thuật bắt buộc lên giọng ở cuối câu."},
+        {"id": "8-26", "ref": "Câu 118.5", "q": "The function of intonation used in \"Excuse me Sir? – Yes\" is ____.", "o": ["grammatical", "attitudinal", "discourse", "accentual"], "a": 1, "e": "Thể hiện thái độ lịch sự, sẵn sàng lắng nghe (*attitudinal function*)."}
+      ]}
+    ]
+  }
+};
+
+// ============================================================================
 // CONSTANTS, ICONS, HELPERS
 // ============================================================================
 const SUBJECTS = {
   ict:{key:'ict',name:'ICT',full:'Information & Communication Technology',vi:'Công nghệ thông tin',icon:'cpu',
        blurb:'Phần cứng, phần mềm, lập trình, mạng máy tính và an toàn thông tin.'},
   mech:{key:'mech',name:'Cơ khí',full:'Mechanical Engineering',vi:'Cơ khí',icon:'cog',
-       blurb:'Bơm, hệ thống lạnh, ô tô, động cơ, vật liệu và luyện kim.'}
+       blurb:'Bơm, hệ thống lạnh, ô tô, động cơ, vật liệu và luyện kim.'},
+  phon:{key:'phon',type:'mcq',name:'Ngữ âm và Âm vị học',full:'Phonetics & Phonology',vi:'Phonetics & Phonology',icon:'wave',
+       blurb:'Trắc nghiệm về cơ quan phát âm, phụ âm, nguyên âm, âm tiết, trọng âm và ngữ điệu.'}
 };
-const MODE_LABEL = {FLASHCARD:'Flashcards',QUIZ_UNIT:'Typing Quiz',QUIZ_CUSTOM:'Custom Quiz',QUIZ_ALL:'Full Quiz'};
+const MODE_LABEL = {FLASHCARD:'Flashcards',QUIZ_UNIT:'Typing Quiz',QUIZ_CUSTOM:'Custom Quiz',QUIZ_ALL:'Full Quiz',MQ_STUDY:'Học theo chủ đề',MQ_CUSTOM:'Kiểm tra theo chủ đề',MQ_ALL:'Kiểm tra tất cả'};
 
 const I = {
   stack:'<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
@@ -1131,6 +1476,8 @@ const I = {
   swap:'<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',
   book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>',
   target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  wave:'<path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/>',
+  flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
   layers:'<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>'
 };
 const ico = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||''}</svg>`;
@@ -1148,7 +1495,9 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show')
 function injectIcons(root=document){root.querySelectorAll('[data-ico]').forEach(el=>{el.innerHTML=ico(el.dataset.ico);el.style.display='inline-flex';el.style.alignItems='center';});}
 
 // decorative art for subject cards
+const _bars=[16,34,56,74,48,86,60,26,70,40,20].map((h,i)=>`<path d="M${22+i*15.6} ${100-h}V${100+h}"/>`).join('');
 const ART = {
+  phon:`<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="100" cy="100" r="92" stroke-width="2" stroke-dasharray="3 7"/>${_bars}</svg>`,
   ict:`<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="62" y="62" width="76" height="76" rx="10"/><rect x="82" y="82" width="36" height="36" rx="5"/><path d="M80 62V30h-30M100 62V14M120 62V40h40M138 80h32v-30M138 100h46M138 120h28v30h-24M120 138v34M100 138v48M80 138v-0 22H44M62 120H24M62 100H10M62 80H34V54"/><circle cx="50" cy="30" r="5"/><circle cx="100" cy="14" r="5"/><circle cx="160" cy="40" r="5"/><circle cx="170" cy="50" r="5"/><circle cx="184" cy="100" r="5"/><circle cx="142" cy="150" r="5"/><circle cx="120" cy="172" r="5"/><circle cx="100" cy="186" r="5"/><circle cx="44" cy="160" r="5"/><circle cx="24" cy="120" r="5"/><circle cx="10" cy="100" r="5"/><circle cx="34" cy="54" r="5"/></svg>`,
   mech:`<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3"><circle cx="100" cy="100" r="58" stroke-width="16" stroke-dasharray="15.19 15.19"/><circle cx="100" cy="100" r="46"/><circle cx="100" cy="100" r="16"/><path d="M100 54v30M100 116v30M54 100h30M116 100h30" stroke-linecap="round"/><circle cx="168" cy="26" r="22" stroke-width="9" stroke-dasharray="8.6 8.6"/><circle cx="168" cy="26" r="9"/></svg>`
 };
@@ -1170,7 +1519,7 @@ let view='subjects', mode='', unitIdx=-1;
 let deck=[], idx=0, isFlipped=false, fcShuffleOn=false, fcSide='def';
 let answers=[], quizSpec=null, hintLevel=0, wrongDeck=[], runIsReview=false;
 let setupCount=0;
-const VIEWS=['subjects','modes','fc','qz','setup','end'];
+const VIEWS=['subjects','modes','fc','qz','setup','mq','mqsetup','end'];
 
 function refreshData(){
   units=Object.keys(appData); unitOf=new WeakMap();
@@ -1186,7 +1535,7 @@ const unitLabel = u => `Unit ${unitNum(u)} · ${unitTitle(u)}`;
 function show(name){
   view=name;
   VIEWS.forEach(v=>$('v-'+v).hidden=(v!==name));
-  const unitMode=(mode==='FLASHCARD'||mode==='QUIZ_UNIT')&&['fc','qz','end'].includes(name);
+  const unitMode=((mode==='FLASHCARD'||mode==='QUIZ_UNIT')&&['fc','qz','end'].includes(name))||(mode==='MQ_STUDY'&&['mq','end'].includes(name));
   $('unitbar').hidden=!unitMode;
   if(unitMode) renderUnitBar();
   $('btn-switch').hidden=!subj||name==='subjects';
@@ -1209,15 +1558,21 @@ function renderCrumbs(){
   el.innerHTML=parts.join('');
 }
 function goSubjects(){ subj=null; mode=''; renderSubjects(); show('subjects'); }
-function goModes(){ mode=''; renderModes(); show('modes'); }
-function pickSubject(k){ subj=k; appData=loadSubject(k); refreshData(); unitIdx=-1; renderModes(); show('modes'); }
+function goModes(){ mode=''; if(isMcq()) renderMqModes(); else renderModes(); show('modes'); }
+const isMcq = () => !!subj && SUBJECTS[subj].type==='mcq';
+function pickSubject(k){
+  subj=k; unitIdx=-1; mqTopicIdx=0;
+  if(isMcq()){ appData={}; units=[]; renderMqModes(); show('modes'); return; }
+  appData=loadSubject(k); refreshData(); renderModes(); show('modes');
+}
 
 // ── Subject cards
 function renderSubjects(){
   $('subject-cards').innerHTML=Object.values(SUBJECTS).map(s=>{
-    const d=loadSubject(s.key), n=countTerms(d), u=Object.keys(d).length;
+    const mcq=s.type==='mcq';
+    const n=mcq?QUIZ_DATA[s.key].topics.reduce((a,t)=>a+t.qs.length,0):countTerms(loadSubject(s.key));
+    const u=mcq?QUIZ_DATA[s.key].topics.length:Object.keys(loadSubject(s.key)).length;
     const last=readLast(s.key);
-    const names=Object.keys(d).slice(0,4).map(unitTitle);
     return `<button class="subject" data-subject="${s.key}" data-act="pickSubject" data-subj="${s.key}">
       <div class="art">${ART[s.key]}</div>
       <div class="s-badge">${ico(s.icon)}</div>
@@ -1227,9 +1582,9 @@ function renderSubjects(){
       </div>
       <p class="blurb">${esc(s.blurb)}</p>
       <div class="s-stats">
-        <span class="pill"><b class="num">${n}</b> thuật ngữ</span>
-        <span class="pill"><b class="num">${u}</b> units</span>
-        ${last?`<span class="pill">Quiz gần nhất <b class="num">${last.pct}%</b></span>`:''}
+        <span class="pill"><b class="num">${n}</b> ${mcq?'câu hỏi':'thuật ngữ'}</span>
+        <span class="pill"><b class="num">${u}</b> ${mcq?'chủ đề':'units'}</span>
+        ${last?`<span class="pill">Gần nhất <b class="num">${last.pct}%</b></span>`:''}
       </div>
       <div class="s-cta"><span>Bắt đầu học</span><span class="arrow">${ico('right')}</span></div>
     </button>`;
@@ -1266,11 +1621,18 @@ function renderModes(){
 // ── Mode launcher
 function startMode(m){
   mode=m;
+  if(m.startsWith('MQ_')) return startMq(m);
   if(m==='FLASHCARD'||m==='QUIZ_UNIT'){ switchUnit(unitIdx); }
   else if(m==='QUIZ_CUSTOM'){ renderSetup(); show('setup'); }
   else if(m==='QUIZ_ALL'){ launchQuiz(()=>allTerms(),`Full Quiz · ${SUBJECTS[subj].name}`); }
 }
 function renderUnitBar(){
+  if(isMcq()){
+    const T=QUIZ_DATA[subj].topics;
+    $('unitbar').innerHTML=[`<button class="chip${mqTopicIdx<0?' active':''}" data-act="mqTopic" data-i="-1">Tất cả</button>`]
+      .concat(T.map((t,i)=>`<button class="chip${i===mqTopicIdx?' active':''}" data-act="mqTopic" data-i="${i}" title="${esc(t.title)}">Chủ đề ${t.id}</button>`)).join('');
+    return;
+  }
   const chips=[`<button class="chip${unitIdx<0?' active':''}" data-act="unitPick" data-i="-1">Tất cả</button>`]
     .concat(units.map((u,i)=>`<button class="chip${i===unitIdx?' active':''}" data-act="unitPick" data-i="${i}" title="${esc(unitLabel(u))}">U${unitNum(u)}</button>`));
   $('unitbar').innerHTML=chips.join('');
@@ -1323,6 +1685,7 @@ function fcRestart(){ resetFlipInstant(); deck=buildFcDeck(); idx=0; renderCard(
 // ============================================================================
 // QUIZ  –  matching, masking, hints
 // ============================================================================
+const GENERIC=new Set(['software','program','device','computer','system','language','topology','pump']);
 const squash = s => String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^\p{L}\p{N}]+/gu,'');
 function acceptedForms(it){
   const t=strip(it.term), set=new Set([t]);
@@ -1337,6 +1700,12 @@ function acceptedForms(it){
     if(/[()]/.test(f)) return;
     [/\s*\/\s*/,/\s+[–—-]\s+/].forEach(re=>{ const parts=f.split(re).map(strip); if(parts.length>1&&parts.every(p=>p.length>=2)) parts.forEach(p=>set.add(p)); });
   });
+  // bỏ danh từ chung ở cuối: "database software" → "database"
+  [...set].forEach(f=>{
+    if(/[()\/]/.test(f)) return;
+    const w=f.split(' ');
+    if(w.length>=2&&GENERIC.has(w[w.length-1].toLowerCase().replace(/s$/,''))){const h=w.slice(0,-1).join(' ');if(squash(h).length>=3)set.add(h);}
+  });
   return set;
 }
 // các đáp án hợp lệ để hiển thị (bỏ cách viết sai chính tả của nguồn, bỏ trùng với thuật ngữ gốc)
@@ -1345,7 +1714,24 @@ function extraForms(it){
   acceptedForms(it).forEach(f=>{const q=squash(f);if(!q||seen.has(q)||alts.has(q)||/\s+[–—]\s+/.test(f))return;seen.add(q);out.push(f);});
   return out;
 }
-function isMatch(it,input){const u=squash(input);if(!u)return false;for(const f of acceptedForms(it)) if(squash(f)===u) return true;return false;}
+// biến thể số ít / số nhiều của một từ
+function wordVariants(w){
+  const v=new Set([w,w+'s',w+'es']);
+  if(w.endsWith('ies')&&w.length>4){v.add(w.slice(0,-3)+'y');}
+  if(w.endsWith('y')&&w.length>3){v.add(w.slice(0,-1)+'ies');}
+  if(w.endsWith('es')&&w.length>4) v.add(w.slice(0,-2));
+  if(w.endsWith('s')&&w.length>3) v.add(w.slice(0,-1));
+  return v;
+}
+const wordEq=(a,b)=>a===b||[...wordVariants(a)].some(x=>wordVariants(b).has(x));
+const tokens=s=>(String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').match(/[\p{L}\p{N}]+/gu)||[]);
+function formEq(f,input){
+  const a=squash(f),b=squash(input); if(!b) return false;
+  if(a===b||wordEq(a,b)) return true;                       // bỏ qua dấu cách/gạch nối + số nhiều ở từ cuối
+  const ta=tokens(f),tb=tokens(input);
+  return ta.length===tb.length&&ta.every((w,i)=>wordEq(w,tb[i])); // số nhiều ở từ bất kỳ
+}
+function isMatch(it,input){if(!squash(input))return false;for(const f of acceptedForms(it)) if(formEq(f,input)) return true;return false;}
 function maskedDef(it){
   let s=it.meaning_en; if(!s) return 'Không có định nghĩa tiếng Anh.';
   const forms=[...acceptedForms(it)].filter(f=>squash(f).length>=3).sort((a,b)=>b.length-a.length);
@@ -1464,6 +1850,8 @@ function setupStart(){
 // END SCREEN
 // ============================================================================
 function showEnd(){
+  if(mode.startsWith('MQ_')) return showMqEnd();
+  $('end-rv-title').textContent='Các từ cần ôn lại';
   show('end');
   const isFC=mode==='FLASHCARD';
   const act=[];
@@ -1516,9 +1904,9 @@ const ACT={
   setupNone:()=>{document.querySelectorAll('#setup-grid input').forEach(c=>c.checked=false);updateSetupSum();},
   setupCount:el=>{setupCount=+el.dataset.n;renderCountSeg();updateSetupSum();},
   setupStart,
-  endRestart:()=>{ if(mode==='FLASHCARD') fcRestartFromEnd(); else { deck=shuffle(quizSpec.deckFn()); startQuizRun(quizSpec.title||curUnitTitle()); } },
-  endNextUnit:()=>switchUnit(unitIdx+1),
-  endReviewWrong:()=>{ if(!wrongDeck.length) return; const wd=[...wrongDeck]; deck=shuffle(wd); startQuizRun('Học lại từ làm sai',true); }
+  endRestart:()=>{ if(mode.startsWith('MQ_')) return mqRestart(); if(mode==='FLASHCARD') fcRestartFromEnd(); else { deck=shuffle(quizSpec.deckFn()); startQuizRun(quizSpec.title||curUnitTitle()); } },
+  endNextUnit:()=>{ if(mode.startsWith('MQ_')) mqPickTopic(mqTopicIdx+1); else switchUnit(unitIdx+1); },
+  endReviewWrong:()=>{ if(mode.startsWith('MQ_')) return mqReviewWrong(); if(!wrongDeck.length) return; const wd=[...wrongDeck]; deck=shuffle(wd); startQuizRun('Học lại từ làm sai',true); }
 };
 function fcRestartFromEnd(){ show('fc'); fcRestart(); }
 
@@ -1530,6 +1918,180 @@ document.addEventListener('change',e=>{
   if(e.target.matches('#setup-grid input')) updateSetupSum();
   if(e.target.id==='fc-shuffle'){fcShuffleOn=e.target.checked;resetFlipInstant();deck=buildFcDeck();idx=0;renderCard();}
 });
+
+// ============================================================================
+// MCQ  –  môn Ngữ âm và Âm vị học (trắc nghiệm)
+// ============================================================================
+function md(s){
+  const codes=[];
+  let t=String(s==null?'':s).replace(/`([^`]+)`/g,(_,c)=>{codes.push(c);return '\u0002'+(codes.length-1)+'\u0003';});
+  t=esc(t).replace(/\*\*([^*]+?)\*\*/g,'<b>$1</b>').replace(/\*([^*\n]+?)\*/g,'<em>$1</em>');
+  return t.replace(/\u0002(\d+)\u0003/g,(_,i)=>'<code>'+esc(codes[+i])+'</code>');
+}
+const MQT = () => QUIZ_DATA[subj].topics;
+const mqAll = () => MQT().flatMap(t=>t.qs);
+const topicOfQ = q => MQT().find(t=>t.id===+String(q.id).split('-')[0]);
+let mq={pool:[],idx:0,st:[],spec:null,review:false,wrong:[]}, mqTopicIdx=0, mqSetupN=0;
+const LET='ABCD';
+
+function renderMqModes(){
+  const s=SUBJECTS[subj], T=MQT(), total=mqAll().length, last=readLast(subj);
+  $('subhead').innerHTML=`
+    <div class="who">
+      <div class="s-badge">${ico(s.icon)}</div>
+      <div><h1>${esc(s.name)} <span style="color:var(--muted);font-weight:600;font-size:.6em;letter-spacing:0">· ${esc(s.vi)}</span></h1><p>${esc(s.blurb)}</p></div>
+    </div>
+    <div class="pills">
+      <span class="pill"><b class="num">${total}</b> câu hỏi</span>
+      <span class="pill"><b class="num">${T.length}</b> chủ đề</span>
+      ${last?`<span class="pill">Gần nhất <b class="num">${last.pct}%</b></span>`:''}
+    </div>`;
+  const M=[
+    ['MQ_STUDY','book','Học theo chủ đề','Luyện từng chủ đề theo thứ tự, xem đáp án và giải thích chi tiết ngay sau mỗi câu.',`${T.length} chủ đề`],
+    ['MQ_CUSTOM','sliders','Kiểm tra theo chủ đề','Chọn một hoặc nhiều chủ đề và số câu hỏi ngẫu nhiên để tự kiểm tra.','Tùy chọn'],
+    ['MQ_ALL','trophy','Kiểm tra tất cả',`Làm toàn bộ ${total} câu hỏi của môn, được xáo trộn ngẫu nhiên.`,'Toàn bộ']
+  ];
+  $('mode-grid').innerHTML=M.map((m,i)=>`<button class="mode${i===2?' full':''}" data-act="startMode" data-mode="${m[0]}">
+    <div class="m-ico">${ico(m[1])}</div>
+    <div><h3>${m[2]} <span class="tag">${m[4]}</span></h3><p>${m[3]}</p></div>
+    <span class="go">${ico('chev')}</span></button>`).join('');
+}
+
+function startMq(m){
+  mode=m;
+  if(m==='MQ_STUDY') mqPickTopic(mqTopicIdx);
+  else if(m==='MQ_CUSTOM'){ renderMqSetup(); show('mqsetup'); }
+  else if(m==='MQ_ALL') mqLaunch(()=>shuffle(mqAll()),`Kiểm tra tất cả · ${mqAll().length} câu`);
+}
+function mqPickTopic(i){
+  mqTopicIdx=i; const T=MQT();
+  mqLaunch(()=>i<0?mqAll():T[i].qs, i<0?'Tất cả chủ đề':`Chủ đề ${T[i].id}: ${T[i].short}`);
+}
+function mqLaunch(fn,title){ mq.spec={fn,title}; mqBegin(fn().slice(),title,false); }
+function mqBegin(pool,title,isReview){
+  mq.pool=pool; mq.idx=0; mq.st=pool.map(()=>({sel:null})); mq.review=!!isReview;
+  $('mq-title').textContent=title; $('mq-kicker').textContent=MODE_LABEL[mode]||'Trắc nghiệm';
+  show('mq'); mqRender();
+}
+function mqRestart(){ mqBegin(mq.spec.fn().slice(),mq.spec.title,false); }
+function mqCounts(){
+  let c=0,w=0; mq.st.forEach((s,i)=>{ if(s.sel==null) return; s.sel===mq.pool[i].a?c++:w++; });
+  return {c,w,left:mq.pool.length-c-w};
+}
+function mqRender(){
+  const q=mq.pool[mq.idx], st=mq.st[mq.idx], n=mq.pool.length, t=topicOfQ(q), done=st.sel!=null;
+  const {c,w,left}=mqCounts();
+  $('mq-curr').textContent=mq.idx+1; $('mq-total').textContent=n;
+  $('mq-pb').style.width=Math.round((c+w)/n*100)+'%';
+  $('mq-ok').textContent=c; $('mq-bad').textContent=w; $('mq-left').textContent=left;
+  $('mq-topic').innerHTML=`<span class="topic-badge">Chủ đề ${t.id} · ${esc(t.short)}</span>`;
+  $('mq-ref').textContent=q.ref;
+  $('mq-q').innerHTML=md(q.q);
+  $('mq-opts').innerHTML=q.o.map((o,i)=>{
+    let cls='',mark='';
+    if(done){
+      if(i===q.a){cls='right';mark=ico('check');}
+      else if(i===st.sel){cls='wrong';mark=ico('x');}
+      else cls='dim';
+    }
+    return `<button class="opt ${cls}" data-act="mqPick" data-i="${i}"${done?' disabled':''}><span class="ltr">${LET[i]}</span><span class="tx md">${md(o)}</span><span class="mark">${mark}</span></button>`;
+  }).join('');
+  if(done){
+    const ok=st.sel===q.a;
+    $('mq-result').innerHTML=`<div class="result ${ok?'correct':'incorrect'}">
+      <div class="res-head">${ico(ok?'check':'x')}${ok?'Chính xác!':'Chưa chính xác'}</div>
+      ${ok?'':`<div class="res-k">Đáp án đúng</div><div class="res-vi md" style="color:var(--ink)"><b>${LET[q.a]}.</b> ${md(q.o[q.a])}</div>`}
+      <div class="res-k">Giải thích</div><div class="res-note md">${md(q.e)}</div>
+      ${(!ok&&mode==='MQ_STUDY')?`<button class="btn btn-ghost btn-sm" data-act="mqRetry">${ico('redo')}Thử lại câu này</button>`:''}
+    </div>`;
+  } else $('mq-result').innerHTML='';
+  $('mq-prev').disabled=mq.idx===0;
+  $('mq-next').innerHTML=(mq.idx===n-1?'Xem kết quả':'Câu tiếp theo')+ico('right');
+  const nav=$('mq-nav');
+  nav.innerHTML=mq.pool.map((p,i)=>{const s=mq.st[i];const k=s.sel==null?'':(s.sel===p.a?' ok':' bad');return `<button class="nb${k}${i===mq.idx?' cur':''}" data-act="mqJump" data-i="${i}" aria-label="Câu ${i+1}">${i+1}</button>`;}).join('');
+  const cur=nav.querySelector('.cur'); if(cur) nav.scrollTop=Math.max(0,cur.offsetTop-nav.clientHeight/2+18);
+}
+function mqPick(i){
+  const st=mq.st[mq.idx]; if(st.sel!=null) return;
+  st.sel=i; mqRender();
+  $('mq-next').focus({preventScroll:true});
+  $('mq-result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function mqRetry(){ mq.st[mq.idx].sel=null; mqRender(); }
+function mqNext(){ if(mq.idx>=mq.pool.length-1){ showMqEnd(); return; } mq.idx++; mqRender(); mqTop(); }
+function mqPrev(){ if(mq.idx>0){ mq.idx--; mqRender(); mqTop(); } }
+function mqJump(i){ mq.idx=i; mqRender(); mqTop(); }
+function mqTop(){ $('v-mq').scrollIntoView({behavior:'smooth',block:'start'}); }
+function mqFinish(){
+  const {left}=mqCounts();
+  if(left>0&&!confirm(`Còn ${left} câu chưa làm. Bạn có muốn kết thúc và xem kết quả?`)) return;
+  showMqEnd();
+}
+
+// ── Setup kiểm tra theo chủ đề
+function renderMqSetup(){
+  $('mqs-grid').innerHTML=MQT().map((t,i)=>`<label class="ucheck" data-i="${i}">
+    <input type="checkbox" value="${i}"><span class="n">Chủ đề ${t.id}<small>${esc(t.short)} · ${t.qs.length} câu</small></span></label>`).join('');
+  mqSetupN=0; $('mqs-n').value=''; renderMqCount(); mqUpdateSetup();
+}
+function renderMqCount(){
+  $('mqs-count').innerHTML=[[10,'10 câu'],[20,'20 câu'],[30,'30 câu'],[50,'50 câu'],[0,'Tất cả']]
+    .map(([n,l])=>`<button data-act="mqsCount" data-n="${n}" class="${mqSetupN===n?'on':''}">${l}</button>`).join('');
+}
+const mqSelTopics = () => [...document.querySelectorAll('#mqs-grid input:checked')].map(c=>+c.value);
+function mqUpdateSetup(){
+  document.querySelectorAll('#mqs-grid .ucheck').forEach(l=>l.classList.toggle('checked',l.querySelector('input').checked));
+  const sel=mqSelTopics(), T=MQT(), tot=sel.reduce((a,i)=>a+T[i].qs.length,0), q=mqSetupN&&tot?Math.min(mqSetupN,tot):tot;
+  $('mqs-sum').innerHTML=sel.length?`Đã chọn <b>${sel.length}</b> chủ đề · <b>${tot}</b> câu hỏi · bài kiểm tra gồm <b>${q}</b> câu ngẫu nhiên`:'Chưa chọn chủ đề nào. Hãy tick ít nhất một chủ đề.';
+  $('mqs-go').disabled=!sel.length;
+}
+function mqsStart(){
+  const sel=mqSelTopics(); if(!sel.length) return; const T=MQT(), n=mqSetupN;
+  mqLaunch(()=>{const d=shuffle(sel.flatMap(i=>T[i].qs));return n?d.slice(0,n):d;},`Kiểm tra · Chủ đề ${sel.map(i=>T[i].id).join(', ')}`);
+}
+
+// ── Kết quả
+function showMqEnd(){
+  show('end');
+  const n=mq.pool.length, {c,w,left}=mqCounts(), pct=Math.round(c/n*100), R=62, C=2*Math.PI*R;
+  $('end-ring').innerHTML=`<svg viewBox="0 0 150 150"><circle class="tr" cx="75" cy="75" r="${R}"/><circle class="pr" id="ring-pr" cx="75" cy="75" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="pct num">${pct}<small>%</small></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const p=$('ring-pr');if(p)p.style.strokeDashoffset=C*(1-pct/100);}));
+  $('end-title').textContent=pct>=90?'Xuất sắc!':pct>=70?'Làm tốt lắm!':pct>=50?'Khá ổn, cố thêm chút nữa':'Cần ôn lại thêm';
+  $('end-msg').textContent=`${c}/${n} câu đúng${left?` · ${left} câu chưa làm`:''}`;
+  $('end-stats').innerHTML=`<div class="stat ok"><b class="num">${c}</b><span>Đúng</span></div><div class="stat bad"><b class="num">${w}</b><span>Sai</span></div><div class="stat"><b class="num">${left}</b><span>Chưa làm</span></div>`;
+  if(!mq.review) store.set('tms.last.'+subj,JSON.stringify({pct,correct:c,total:n,at:Date.now()}));
+  mq.wrong=mq.pool.filter((q,i)=>mq.st[i].sel!==q.a);
+  const rv=$('end-review'); rv.hidden=!mq.wrong.length;
+  $('end-rv-title').textContent='Các câu cần ôn lại';
+  const trunc=s=>{s=String(s).replace(/\s*\n\s*/g,' ');return s.length>150?s.slice(0,147)+'…':s;};
+  $('end-review-list').className='review-list q';
+  $('end-review-list').innerHTML=mq.wrong.map(q=>`<li class="r-item q"><b class="md">${md(trunc(q.q))}</b><span class="md">Đáp án: ${LET[q.a]}. ${md(trunc(q.o[q.a]))}</span><small>${esc(q.ref)} · Chủ đề ${topicOfQ(q).id}</small></li>`).join('');
+  const act=[];
+  if(mq.wrong.length) act.push(`<button class="btn btn-warn" data-act="endReviewWrong">${ico('target')}Làm lại ${mq.wrong.length} câu chưa đúng</button>`);
+  act.push(`<button class="btn btn-soft" data-act="mqReviewAll">${ico('book')}Xem lại bài làm</button>`);
+  if(mode==='MQ_STUDY'&&mqTopicIdx>=0&&mqTopicIdx<MQT().length-1) act.push(`<button class="btn btn-soft" data-act="endNextUnit">Chủ đề tiếp theo${ico('right')}</button>`);
+  act.push(`<button class="btn btn-primary" data-act="endRestart">${ico('redo')}Làm lại toàn bộ</button>`);
+  act.push(`<button class="btn btn-ghost" data-act="goModes">Về menu</button>`);
+  $('end-actions').innerHTML=act.join('');
+}
+function mqReviewWrong(){ if(!mq.wrong.length) return; mqBegin(mq.wrong.slice(),'Ôn lại các câu chưa đúng',true); }
+function mqReviewAll(){ mq.idx=0; show('mq'); mqRender(); }
+
+Object.assign(ACT,{
+  mqPick:el=>mqPick(+el.dataset.i), mqNext, mqPrev, mqRetry, mqFinish, mqReviewAll,
+  mqJump:el=>mqJump(+el.dataset.i),
+  mqTopic:el=>mqPickTopic(+el.dataset.i),
+  mqsAll:()=>{document.querySelectorAll('#mqs-grid input').forEach(c=>c.checked=true);mqUpdateSetup();},
+  mqsNone:()=>{document.querySelectorAll('#mqs-grid input').forEach(c=>c.checked=false);mqUpdateSetup();},
+  mqsCount:el=>{mqSetupN=+el.dataset.n;$('mqs-n').value=mqSetupN||'';renderMqCount();mqUpdateSetup();},
+  mqsStart:mqsStart
+});
+document.addEventListener('change',e=>{ if(e.target.matches('#mqs-grid input')) mqUpdateSetup(); });
+document.addEventListener('input',e=>{
+  if(e.target.id!=='mqs-n') return;
+  const v=parseInt(e.target.value,10); mqSetupN=(v>0)?v:0; renderMqCount(); mqUpdateSetup();
+});
+
 document.addEventListener('keydown',e=>{
   const tag=(e.target.tagName||'').toLowerCase();
   const typing=['input','textarea','select'].includes(tag);
@@ -1538,6 +2100,13 @@ document.addEventListener('keydown',e=>{
     if(e.key===' '||e.key==='Enter'){ if(tag==='button') return; e.preventDefault(); fcFlipForce(); }
     else if(e.key==='ArrowRight') fcNext();
     else if(e.key==='ArrowLeft') fcPrev();
+  } else if(view==='mq'){
+    if(typing||e.ctrlKey||e.metaKey||e.altKey) return;
+    const k=e.key.toLowerCase(), q=mq.pool[mq.idx];
+    if(k.length===1&&'1234abcd'.includes(k)){ const i='1234'.includes(k)?+k-1:'abcd'.indexOf(k); if(q&&i<q.o.length) mqPick(i); }
+    else if(e.key==='ArrowRight') mqNext();
+    else if(e.key==='ArrowLeft') mqPrev();
+    else if(e.key==='Enter'&&tag!=='button'&&mq.st[mq.idx].sel!=null){ e.preventDefault(); mqNext(); }
   } else if(view==='qz'){
     if(e.key==='Enter'){
       if(tag==='button') return;
